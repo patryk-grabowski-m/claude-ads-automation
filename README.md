@@ -48,7 +48,9 @@ Then ask Claude: **"set up ads"**.
 | 6 | `monitor` *(planned)* | daily results: spend, hook rate, hold rate, CTR, cost per lead |
 | 7 | `optimize` *(planned)* | what to pause, scale and rewrite; the next test stage; changes only after your OK |
 
-Testing runs in stages (hooks first, then meats, then CTAs) instead of every combination at once; see
+Testing runs in stages (hooks first, then meats, then CTAs) instead of every combination at once. Pick a plan size
+that fits your budget: **lite** (10 hooks, 1 meat, 1 CTA, 5 ads live at once), **standard** (25 / 3 / 2, 10 live),
+**full** (50 / 5 / 3, 15 live) or **auto** (batch size computed from your daily budget and CPM); see
 [docs/method.md](docs/method.md).
 
 ## Tools available now

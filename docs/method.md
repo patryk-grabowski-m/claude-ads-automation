@@ -36,7 +36,27 @@ the life. Only features visible on the site or in the designs, and only facts th
 4. **Scale and refresh:** more budget for winners (by steps the user approves), new hooks as variations of the
    winners, repeat.
 
-Small budgets split stage 1 into batches of 10–15 hooks so each ad gets enough impressions to judge.
+Small budgets split stage 1 into batches so each ad gets enough impressions to judge.
+
+## Plan size (what your budget can carry)
+No mode ever runs every combination at once: stages run one after another and only a batch of ads is live at a time.
+
+| size | hooks | meats | CTAs | ads live at once | for |
+|---|---|---|---|---|---|
+| **lite** | 10 | 1 | 1 | 5 | first test, small budget: stage 1 in two batches, stage 2 = top 2–3 hooks × 1 meat, no CTA stage |
+| **standard** | 25 | 3 | 2 | 10 | a steady weekly budget |
+| **full** | 50 | 5 | 3 | 15 | bigger budgets and a team that can review many scripts |
+| **auto** | from the budget | | | computed | see below |
+
+`auto` computes how many ads can run in one batch:
+`batch = max_daily_budget × test_days / (impressions_per_ad × CPM / 1000)`.
+Example: a daily budget of 50, 4 test days, 1,000 impressions per ad and a CPM of 20 give 50 × 4 / 20 = 10 ads per
+batch. The CPM comes from the account's own results once there are any; before that the agent asks the user for an
+assumed CPM (`plan.assumed_cpm`) and says it is an assumption. The budget is always the user's decision; the agent
+only shows what a given budget can test.
+
+A smaller plan also means less work before the first result: lite needs 10 hook modules, 1 meat and 1 CTA, which
+fit in one day of free AI voice-over.
 
 ## Naming
 `<stage>_<hook>_<meat>_<cta>_<format>`, e.g. `t1-hooks_H07_M2_C1_9x16`. The same value goes into `utm_content`, so
