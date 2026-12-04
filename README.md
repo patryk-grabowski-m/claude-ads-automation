@@ -1,13 +1,46 @@
 # Claude Ads Automation
 
+**From your website to a tested Facebook and Instagram video ad campaign, without leaving Claude Code.**
+
 A community plugin for [Claude Code](https://claude.com/claude-code). Not made or endorsed by Anthropic.
 
-Paid video ads for Facebook and Instagram with the **hook / meat / CTA** method popularized by Alex Hormozi
-(not affiliated with or endorsed by him):
+Viewers decide in the first few seconds whether to keep watching. The answer is rarely one perfect ad. It is
+testing many openings with the same message and keeping the ones people actually stop for. This plugin does that
+with the **hook / meat / CTA** method popularized by **Alex Hormozi**: write many hooks, a few meats (the body of the ad) and
+one to three calls to action, cut **every combination** into a finished video, and let real results pick the winners.
+*(Not affiliated with or endorsed by Alex Hormozi.)*
 
-**your website, designs and materials → research and competitors' ads → 50 hooks, 3–5 meats, 1–3 CTAs → scripts
-with you → generated videos or your own footage → ads assembled from modules → Meta campaigns created paused →
-monitoring and recommendations.**
+### What it does for you
+- **Research done for you.** It reads your site, designs and materials, pulls your competitors' running ads
+  from the Meta Ad Library and collects the words your customers use, into one `research.md` you can correct.
+- **Hooks for every stage of awareness.** From people who don't see the problem yet to people ready to buy, split
+  evenly, so each test shows which part of your market responds, not only which line.
+- **Finished videos, not only scripts.** AI voice-over and animated screens of your product, or your own footage,
+  assembled with one music bed and burned-in captions, in 9:16 and 4:5.
+- **Every combination tested.** 10 hooks × 1 meat × 1 CTA = 10 ads for a first test, up to 50 × 5 × 3 = 750,
+  sized to your budget.
+- **No spend without your OK.** Everything goes to Meta paused. Nothing spends until you write in the chat
+  something like *"yes, 40 a day"*, and never above the hard limits you set.
+
+### Example: one round for a booking app
+For a fictional *Acme Booking*, one hook per awareness level:
+
+| awareness level | hook |
+|---|---|
+| unaware | "It's 11:40 pm. Someone wants to book you right now." |
+| problem aware | "Still confirming appointments by phone?" |
+| solution aware | "Clients can book themselves. Here's how that looks." |
+| product aware | "Think online booking is hard to set up? Watch." |
+| most aware | "Free for 30 days. Set it up today." |
+
+Each hook is followed by the same meat, e.g. a 20-second **demonstration**: a client picks a slot on their phone,
+the calendar fills in, the reminder goes out by itself. Then the CTA: *"Try it free"* with a **Sign up** button.
+Every ad gets a name like `r1_PA_H02_M1_C1_9x16`, used as `utm_content` too, so Meta and Google Analytics both tell
+you which hook, which meat and which CTA brought the leads.
+
+**The whole path:** your website, designs and materials → research and competitors' ads → hooks, meats and CTAs →
+scripts with you → generated videos or your own footage → ads assembled from modules → Meta campaigns created
+paused → switched on with your OK → monitoring and recommendations.
 
 > **Status: early (v0.2.0).** Setup, research, ideation, scripts, production and launch work: every ad of a round is
 > made, uploaded to Meta and created paused, then switched on after your OK with the amount. Monitoring and
