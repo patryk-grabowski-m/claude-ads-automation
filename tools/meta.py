@@ -1,5 +1,6 @@
-"""Meta Marketing API helper. This version is READ-ONLY: it checks access and reads results.
-Creating and changing campaigns comes in a later version, always as PAUSED and within config.json -> limits.
+"""Meta Marketing API helper: access check, reads, and the low-level writes used by launch.py.
+This file never switches anything on by itself: Meta.post refuses status ACTIVE and any budget unless the caller
+passes spend=True, which only launch.py does after the limits check and the user's quoted approval.
 
   python meta.py check                     # token, scopes, ad account, page, Instagram account, pixel
   python meta.py insights --days 7         # per-ad results incl. video metrics (hook rate, hold rate, CPL)
@@ -7,7 +8,7 @@ Creating and changing campaigns comes in a later version, always as PAUSED and w
 
 The token is read from META_ACCESS_TOKEN (environment or .env) and is never printed.
 """
-import argparse, json, sys, urllib.error, urllib.parse, urllib.request
+import argparse, json, mimetypes, pathlib, sys, time, uuid, urllib.error, urllib.parse, urllib.request
 
 import ws as W
 
@@ -18,8 +19,13 @@ INSIGHT_FIELDS = ["ad_id", "ad_name", "spend", "impressions", "reach", "clicks",
                   "cpc", "actions", "cost_per_action_type"] + VIDEO_FIELDS
 
 
+RETRY_CODES = {1, 2, 4, 17, 32, 341, 613, 80000, 80003, 80004}   # transient errors and rate limits
+SPEND_FIELDS = {"daily_budget", "lifetime_budget", "spend_cap", "bid_amount"}
+
+
 class MetaError(RuntimeError):
-    pass
+    def __init__(self, msg, code=None, subcode=None):
+        super().__init__(msg); self.code, self.subcode = code, subcode
 
 
 class Meta:
@@ -37,16 +43,49 @@ class Meta:
         url = GRAPH.format(v=self.version, path=path.lstrip("/")) + "?" + urllib.parse.urlencode(params)
         return self._open(url)
 
-    def _open(self, url):
-        try:
-            with urllib.request.urlopen(url, timeout=60) as r:
-                return json.loads(r.read().decode("utf-8"))
-        except urllib.error.HTTPError as e:
-            try: err = json.loads(e.read().decode("utf-8")).get("error", {})
-            except Exception: err = {}
-            msg = err.get("message") or str(e)
-            if self.token in msg: msg = msg.replace(self.token, "<token>")
-            raise MetaError(f"Graph API {e.code} (code {err.get('code')}, subcode {err.get('error_subcode')}): {msg}")
+    def post(self, path, spend=False, **params):
+        """Create or change an object. Anything that can spend money needs spend=True (launch.py only)."""
+        if not spend and (str(params.get("status", "")).upper() == "ACTIVE" or SPEND_FIELDS & set(params)):
+            raise MetaError(f"refused: {path} would switch on delivery or set a budget without the spend check")
+        body = {k: (json.dumps(v) if isinstance(v, (dict, list)) else str(v).lower() if isinstance(v, bool) else v)
+                for k, v in params.items() if v is not None}
+        body["access_token"] = self.token
+        url = GRAPH.format(v=self.version, path=path.lstrip("/"))
+        return self._open(urllib.request.Request(url, data=urllib.parse.urlencode(body).encode("utf-8"), method="POST"))
+
+    def upload_video(self, act, file, name):
+        """Upload a video file to the ad account's library; returns the video id."""
+        file = pathlib.Path(file)
+        boundary = uuid.uuid4().hex
+        nl = chr(13) + chr(10)
+        parts = [f'--{boundary}{nl}Content-Disposition: form-data; name="{k}"{nl}{nl}{v}{nl}'.encode("utf-8")
+                 for k, v in {"name": name, "title": name, "access_token": self.token}.items()]
+        ctype = mimetypes.guess_type(file.name)[0] or "video/mp4"
+        head = f'--{boundary}{nl}Content-Disposition: form-data; name="source"; filename="{file.name}"{nl}Content-Type: {ctype}{nl}{nl}'
+        parts.append(head.encode("utf-8") + file.read_bytes() + nl.encode())
+        parts.append(f"--{boundary}--{nl}".encode("utf-8"))
+        url = GRAPH.format(v=self.version, path=f"{act}/advideos").replace("graph.facebook", "graph-video.facebook")
+        req = urllib.request.Request(url, data=b"".join(parts), method="POST",
+                                     headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
+        return self._open(req, timeout=600)["id"]
+
+    def _open(self, req, timeout=60, tries=5):
+        for i in range(tries):
+            try:
+                with urllib.request.urlopen(req, timeout=timeout) as r:
+                    return json.loads(r.read().decode("utf-8"))
+            except urllib.error.HTTPError as e:
+                try: err = json.loads(e.read().decode("utf-8")).get("error", {})
+                except Exception: err = {}
+                msg = err.get("error_user_msg") or err.get("message") or str(e)
+                if self.token in msg: msg = msg.replace(self.token, "<token>")
+                if err.get("code") in RETRY_CODES and i < tries - 1:
+                    time.sleep(min(60, 5 * 2 ** i)); continue
+                raise MetaError(f"Graph API {e.code} (code {err.get('code')}, subcode {err.get('error_subcode')}): {msg}",
+                                err.get("code"), err.get("error_subcode"))
+            except urllib.error.URLError as e:
+                if i < tries - 1: time.sleep(5 * 2 ** i); continue
+                raise MetaError(f"network: {e.reason}")
 
     def pages(self, path, **params):
         """All rows of a paged edge."""
@@ -171,7 +210,7 @@ def insights(m, days):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Meta Marketing API (read-only)")
+    ap = argparse.ArgumentParser(description="Meta Marketing API: check and read (writes: launch.py)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("check")
     p = sub.add_parser("insights"); p.add_argument("--days", type=int, default=7)

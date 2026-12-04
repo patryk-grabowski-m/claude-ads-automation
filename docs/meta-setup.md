@@ -45,3 +45,21 @@ find into `incoming/`.
 ## 5. Spending limits
 Set `limits.currency`, `limits.max_daily_budget` and `limits.max_total_spend` in `config.json`. With 0 the plugin
 cannot switch anything on. You can also set an account spending limit in Ads Manager -> Billing as a second safety net.
+
+## 6. Launch settings (`config.json -> meta`)
+- `objective`: `OUTCOME_LEADS` (default), `OUTCOME_SALES` or `OUTCOME_TRAFFIC`.
+- `optimization_event`: the standard pixel event Meta optimizes for (`LEAD`, `COMPLETE_REGISTRATION`, `CONTACT`,
+  `SCHEDULE`, `START_TRIAL`, `PURCHASE`…). Your site must send it. For a custom event (e.g. `demo_booked`) create a
+  **custom conversion** from it in Events Manager and put its ID in `custom_conversion_id`.
+- `countries`, `age_min`, `advantage_audience` (1 = Meta may widen the audience): or a full Meta targeting object in
+  `targeting`. Broad targeting is the usual choice for creative tests.
+- `special_ad_categories`: `[]`, or the category when the offer is about credit or financial products, employment,
+  housing or social issues and politics. Getting this wrong gets ads rejected or the account restricted.
+- **EU targeting** (Digital Services Act): `dsa_beneficiary` (who the ad promotes, usually your brand or company) and
+  `dsa_payor` (who pays). Launch refuses to start without them when any EU country is targeted.
+- `ad_copy` (text around the video, the same in every ad of a round) and each CTA's `button`.
+- `launch.max_ads_per_adset`: a level with more ads is split into several ad sets with the level's budget shared.
+
+Advantage+ creative enhancements (automatic music, text, cropping) may be switched on by Meta by default. They change
+your video, which muddies a creative test: check the ads in Ads Manager after `create` (they are paused) and switch off
+what you don't want before you approve the launch.

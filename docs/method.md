@@ -84,7 +84,7 @@ in one day of free AI voice-over.
 ## How a round runs in Meta
 - One campaign per round, **one ad set per awareness level** with equal budgets, so Meta cannot spend everything on
   one level. Each ad set holds that level's hooks × all meats × all CTAs. If an ad set would exceed Meta's limit of
-  ads per ad set, it is split (the exact limit is checked against Meta before launch).
+  ads per ad set (`launch.max_ads_per_adset`, 50 by default), it is split and the level's budget is shared.
 - Meta still spends unevenly between ads inside an ad set. That is why results are read **per module**: a hook's
   score adds up all its ads (every meat and CTA it was cut with), and the same for each meat, CTA and level.
 - What we judge by: hooks by hook rate (3-second views / impressions) and CTR; meats by hold rate (ThruPlays /

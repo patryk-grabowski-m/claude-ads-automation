@@ -21,15 +21,32 @@
     "note": "One or two sentences: what the ad sells, to whom, and the next step (demo, trial, purchase). Filled by the research skill, approved by the user."
   },
   "cta": {
-    "DEMO": { "text": "Book a demo", "url": "https://example.com/demo" },
-    "SIGNUP": { "text": "Start for free", "url": "https://example.com/signup" }
+    "DEMO": {
+      "text": "Book a demo",
+      "url": "https://example.com/demo",
+      "button": "BOOK_NOW"
+    },
+    "SIGNUP": {
+      "text": "Start for free",
+      "url": "https://example.com/signup",
+      "button": "SIGN_UP"
+    }
   },
-  "formats": ["9x16", "4x5"],
+  "formats": [
+    "9x16",
+    "4x5"
+  ],
   "utm": {
     "utm_source": "meta",
     "utm_medium": "paid_social",
     "utm_campaign": "ads_test",
     "note": "utm_content is set per ad to its name, e.g. t1-hooks_H07_M2_C1_9x16"
+  },
+  "ad_copy": {
+    "primary_text": "",
+    "headline": "",
+    "description": "",
+    "note": "Text around the video in every ad of the round, the same in all ads so the video is the only thing tested. Written by the launch skill, approved by the user."
   },
   "meta": {
     "api_version": "v24.0",
@@ -38,28 +55,61 @@
     "instagram_user_id": "",
     "pixel_id": "",
     "objective": "OUTCOME_LEADS",
-    "optimization_event": "",
-    "countries": ["US"],
-    "note": "IDs only; the access token lives in .env as META_ACCESS_TOKEN. Check with: python <plugin>/tools/meta.py check"
+    "optimization_event": "LEAD",
+    "countries": [
+      "US"
+    ],
+    "note": "IDs only; the access token lives in .env as META_ACCESS_TOKEN. Check with: python <plugin>/tools/meta.py check. objective: OUTCOME_LEADS | OUTCOME_SALES | OUTCOME_TRAFFIC. optimization_event: a standard pixel event (LEAD, COMPLETE_REGISTRATION, CONTACT, SCHEDULE, START_TRIAL, PURCHASE...); for a custom event make a custom conversion in Events Manager and put its id in custom_conversion_id. special_ad_categories: [] or e.g. [\"FINANCIAL_PRODUCTS_SERVICES\"], [\"EMPLOYMENT\"], [\"HOUSING\"]. dsa_beneficiary / dsa_payor: required when targeting EU countries (who the ad is for, who pays). targeting: leave {} to use countries, age_min and advantage_audience; or a full Meta targeting object.",
+    "custom_conversion_id": "",
+    "special_ad_categories": [],
+    "age_min": 18,
+    "advantage_audience": 1,
+    "dsa_beneficiary": "",
+    "dsa_payor": "",
+    "targeting": {}
   },
   "limits": {
     "currency": "USD",
     "max_daily_budget": 0,
     "max_total_spend": 0,
     "auto_pause": false,
-    "note": "Hard caps in the account currency. 0 = nothing can be switched on until the user sets them. tools/meta.py refuses any budget above max_daily_budget and stops activating ads once spend reaches max_total_spend. auto_pause = false: the agent only recommends pausing; with true it pauses ads by the rules the user approved in rules below."
+    "note": "Hard caps in the account currency. 0 = nothing can be created or switched on until the user sets them. tools/launch.py refuses a daily budget above max_daily_budget (all active rounds together) and any activation or budget for which spend so far + daily x remaining test days would pass max_total_spend. auto_pause = false: the agent only recommends pausing; with true it may pause by the rules the user approved below."
   },
   "plan": {
     "size": "lite",
     "presets": {
-      "lite":     { "hooks": 10, "meats": 1, "ctas": 1 },
-      "standard": { "hooks": 25, "meats": 2, "ctas": 1 },
-      "full":     { "hooks": 50, "meats": 5, "ctas": 3 }
+      "lite": {
+        "hooks": 10,
+        "meats": 1,
+        "ctas": 1
+      },
+      "standard": {
+        "hooks": 25,
+        "meats": 2,
+        "ctas": 1
+      },
+      "full": {
+        "hooks": 50,
+        "meats": 5,
+        "ctas": 3
+      }
     },
-    "custom": { "hooks": 0, "meats": 0, "ctas": 0 },
-    "meat_formats": ["DEMO"],
+    "custom": {
+      "hooks": 0,
+      "meats": 0,
+      "ctas": 0
+    },
+    "meat_formats": [
+      "DEMO"
+    ],
     "meat_formats_note": "Pick from DEMO (demonstration), EDU (educational), TEST (testimonial: real material only), STORY (story), FACE0 (faceless). With several meats use different formats.",
-    "awareness_levels": ["UN", "PA", "SA", "PR", "MA"],
+    "awareness_levels": [
+      "UN",
+      "PA",
+      "SA",
+      "PR",
+      "MA"
+    ],
     "test_days": 4,
     "impressions_per_ad": 1000,
     "assumed_cpm": 0,
@@ -78,9 +128,17 @@
     "note": "Gemini free tier allows about 10 TTS requests a day: record all hooks as one script and split it (tools/tts.py does this). 'mode': 'manual' = you record the voice-over yourself."
   },
   "goals": {
-    "events": ["generate_lead"],
+    "events": [
+      "generate_lead"
+    ],
     "note": "Pixel / GA4 event names that count as a lead."
   },
   "approved_facts": [],
-  "music_default": ""
+  "music_default": "",
+  "cta_note": "button = the Meta call-to-action button (LEARN_MORE, SIGN_UP, BOOK_NOW, GET_QUOTE, CONTACT_US, ...). Optional per CTA: headline, primary_text, description (else ad_copy below).",
+  "launch": {
+    "max_ads_per_adset": 50,
+    "campaign_name": "",
+    "note": "One ad set per awareness level, split into several when a level has more ads than max_ads_per_adset (Meta allows 50 per ad set). campaign_name empty = <round>_<utm_campaign>."
+  }
 }

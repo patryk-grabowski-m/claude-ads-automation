@@ -13,7 +13,8 @@ Rules for the whole plugin (repeat them to yourself before any Meta call):
 - Keys only go into `.env`. Never ask the user to paste a key into the chat and never print one.
 - The user creates accounts, confirms identity, accepts terms and adds payment methods themselves.
 - Nothing that spends money happens without the user's explicit OK in the chat for that action, with the amount.
-  Setup itself spends nothing: `tools/meta.py` is read-only in this version.
+  Setup itself spends nothing. Only `tools/launch.py` creates objects in Meta (always paused) and only it switches
+  them on, after the limits check and the user's words with the amount (the `launch` skill).
 - Never invent numbers, reviews or testimonials. Facts appear in ads only after the user approves them
   (`config.json` -> `approved_facts`).
 

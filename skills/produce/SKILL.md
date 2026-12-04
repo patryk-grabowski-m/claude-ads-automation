@@ -58,6 +58,6 @@ sound is kept as the module's voice.
    lengths, music. Fix what they ask for; a fix in a module needs only that module re-rendered and its ads
    re-assembled (`--only <id>`).
 
-Nothing is uploaded to Meta in this skill. Next: `launch` (coming in the next version: uploads and creates the
-campaign paused, after the user's OK). Until then the user can upload the files from `ads/ads/<round>/` in Ads
-Manager, using `manifest.csv` for ad names and URLs.
+Nothing is uploaded to Meta in this skill. Next: `launch` (uploads and creates everything paused, switches it on
+only after the user's OK with the amount). The user can also upload the files from `ads/ads/<round>/` in Ads Manager
+themselves, using `manifest.csv` for ad names and URLs.
