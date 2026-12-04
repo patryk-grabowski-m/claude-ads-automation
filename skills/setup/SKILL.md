@@ -52,6 +52,9 @@ Walk the user through `<PLUGIN>/docs/meta-setup.md` one section at a time. Then:
   a multiple of 5, evenly across the awareness levels. Default lite for a first test. Show the number of ads and the
   estimated test cost (arithmetic: ads × impressions_per_ad × CPM / 1000) and ask for an assumed CPM until the
   account has its own data. With auto, show which combination the limits carry.
+- Meat formats: let the user pick `plan.meat_formats` from demonstration, educational, testimonial, story, faceless
+  (table in `<PLUGIN>/docs/method.md`, "Meats"). Testimonial only with real recordings or quotes with permission in
+  `ads/incoming/`; say so before they pick it.
 - `auto_pause` stays `false` unless the user asks for it and approves concrete rules in `rules`.
 
 ## 5. Voice-over and music

@@ -57,6 +57,8 @@
       "full":     { "hooks": 50, "meats": 5, "ctas": 3 }
     },
     "custom": { "hooks": 0, "meats": 0, "ctas": 0 },
+    "meat_formats": ["DEMO"],
+    "meat_formats_note": "Pick from DEMO (demonstration), EDU (educational), TEST (testimonial: real material only), STORY (story), FACE0 (faceless). With several meats use different formats.",
     "awareness_levels": ["UN", "PA", "SA", "PR", "MA"],
     "test_days": 4,
     "impressions_per_ad": 1000,

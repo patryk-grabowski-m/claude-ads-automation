@@ -41,7 +41,7 @@ Then ask Claude: **"set up ads"**.
 |---|---|---|
 | 0 | `setup` | workspace `ads/`, brand, offer, CTAs, spending limits, Meta account check |
 | 1 | `research` *(next)* | website, designs, your materials and competitors' ads → `research.md` |
-| 2 | `ideate` *(next)* | hooks evenly across 5 awareness levels, meats, CTAs (counts from the plan size) → `matrix.csv` for you to edit |
+| 2 | `ideate` *(next)* | hooks evenly across 5 awareness levels, meats in the formats you pick (demonstration, educational, testimonial, story, faceless), CTAs; counts from the plan size → `matrix.csv` for you to edit |
 | 3 | `script` *(next)* | scripts for every module, refined with you |
 | 4 | `produce` *(next)* | generate (AI voice + product screens) or use your footage; modules → assembled ads with music and burned-in captions |
 | 5 | `launch` *(planned)* | upload, campaigns / ad sets / ads created **paused**, summary for your approval |

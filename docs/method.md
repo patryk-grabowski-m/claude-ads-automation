@@ -37,10 +37,27 @@ level and `type`, and reports add results up per level and per type.
 - **Result** the viewer wants, shown on screen
 - **Visual** pattern break: the first frame alone must be readable without sound
 
-## Meats
-Different angles, not different edits: product demo, problem → solution, objection → answer, before/after, a day in
-the life. Each meat must work after a hook from any awareness level. Only features visible on the site or in the
-designs, and only facts the user approved.
+## Meats: five formats, chosen by the user
+Every meat is one of five formats. The user picks which formats the round uses (`plan.meat_formats`); with several
+meats, each one should be a different format, so the test also shows which format works.
+
+| format | code | what it is | who makes it |
+|---|---|---|---|
+| **Demonstration** | DEMO | the product doing the job on screen, step by step, from problem to result | generated from product screens, or the user's screen recording |
+| **Educational** | EDU | teaches something useful about the problem (a mistake, a method, a checklist) and shows the product as the easy way to do it | generated (voice-over + screens + text), or the user on camera |
+| **Testimonial** | TEST | a real customer says what changed for them | **only real material**: the user's recording or a quote with the customer's written permission, in `incoming/` |
+| **Story** | STORY | a short narrative: situation → turning point → result | generated as a clearly illustrative scenario ("Imagine…", "It's 11:40 pm…"), or a true story the user provides |
+| **Faceless** | FACE0 | no person on camera: text on screen, product screens, motion and voice-over or music | generated (the engine's default style) |
+
+Rules for every format:
+- Each meat must work after a hook from any awareness level.
+- Only features visible on the site or in the designs, and only facts the user approved.
+- Never invented testimonials, customers, reviews or results. A story that is not true is written so it is clearly an
+  example, never presented as a real customer. If the user picks Testimonial without real material, the agent says so
+  and proposes another format.
+
+In `matrix.csv` a meat's `type` is its format code (DEMO, EDU, TEST, STORY, FACE0), so reports add results up per
+format as well.
 
 ## Plan size: every combination, sized to the budget
 A round makes and tests **all** combinations: ads = hooks × meats × CTAs. The plan size sets those three numbers.
