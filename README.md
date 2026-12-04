@@ -41,17 +41,17 @@ Then ask Claude: **"set up ads"**.
 |---|---|---|
 | 0 | `setup` | workspace `ads/`, brand, offer, CTAs, spending limits, Meta account check |
 | 1 | `research` *(next)* | website, designs, your materials and competitors' ads → `research.md` |
-| 2 | `ideate` *(next)* | 50 hooks, 3–5 meats, 1–3 CTAs → `matrix.csv` for you to edit |
+| 2 | `ideate` *(next)* | hooks evenly across 5 awareness levels, meats, CTAs (counts from the plan size) → `matrix.csv` for you to edit |
 | 3 | `script` *(next)* | scripts for every module, refined with you |
 | 4 | `produce` *(next)* | generate (AI voice + product screens) or use your footage; modules → assembled ads with music and burned-in captions |
 | 5 | `launch` *(planned)* | upload, campaigns / ad sets / ads created **paused**, summary for your approval |
 | 6 | `monitor` *(planned)* | daily results: spend, hook rate, hold rate, CTR, cost per lead |
 | 7 | `optimize` *(planned)* | what to pause, scale and rewrite; the next test stage; changes only after your OK |
 
-Testing runs in stages (hooks first, then meats, then CTAs) instead of every combination at once. Pick a plan size
-that fits your budget: **lite** (10 hooks, 1 meat, 1 CTA, 5 ads live at once), **standard** (25 / 3 / 2, 10 live),
-**full** (50 / 5 / 3, 15 live) or **auto** (batch size computed from your daily budget and CPM); see
-[docs/method.md](docs/method.md).
+Every round tests **all combinations** (ads = hooks × meats × CTAs), and hooks are split evenly across the five
+awareness levels (unaware, problem aware, solution aware, product aware, most aware), one ad set per level. Pick a plan
+size that fits your budget: **lite** 10 × 1 × 1 = 10 ads, **standard** 25 × 2 × 1 = 50, **full** 50 × 5 × 3 = 750,
+**custom**, or **auto** (computed from your daily budget and CPM); see [docs/method.md](docs/method.md).
 
 ## Tools available now
 ```

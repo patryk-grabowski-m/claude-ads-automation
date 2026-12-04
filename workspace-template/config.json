@@ -52,14 +52,16 @@
   "plan": {
     "size": "lite",
     "presets": {
-      "lite":     { "hooks": 10, "meats": 1, "ctas": 1, "batch": 5 },
-      "standard": { "hooks": 25, "meats": 3, "ctas": 2, "batch": 10 },
-      "full":     { "hooks": 50, "meats": 5, "ctas": 3, "batch": 15 }
+      "lite":     { "hooks": 10, "meats": 1, "ctas": 1 },
+      "standard": { "hooks": 25, "meats": 2, "ctas": 1 },
+      "full":     { "hooks": 50, "meats": 5, "ctas": 3 }
     },
+    "custom": { "hooks": 0, "meats": 0, "ctas": 0 },
+    "awareness_levels": ["UN", "PA", "SA", "PR", "MA"],
     "test_days": 4,
     "impressions_per_ad": 1000,
     "assumed_cpm": 0,
-    "note": "size = lite | standard | full | auto. How many modules we make and how many ads run at once (batch). Never every combination: stages run one after another (docs/method.md). auto = batch from the budget: max_daily_budget * test_days / (impressions_per_ad * cpm / 1000), with the account's real CPM once there is data, else assumed_cpm."
+    "note": "size = lite | standard | full | custom | auto. A round makes and tests every combination: ads = hooks x meats x ctas. Hooks are a multiple of 5, split evenly across the awareness levels (UN unaware, PA problem aware, SA solution aware, PR product aware, MA most aware); one ad set per level with equal budgets. auto = max ads from max_daily_budget * test_days / (impressions_per_ad * cpm / 1000), with the account's real CPM once there is data, else assumed_cpm. See docs/method.md."
   },
   "rules": {
     "pause_after_spend_without_lead": 0,

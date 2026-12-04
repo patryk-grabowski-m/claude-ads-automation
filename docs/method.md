@@ -8,11 +8,26 @@ An ad is three parts cut together:
 | **Meat** | 15–30 s | make them want it: the problem, the product solving it, proof, the objection answered |
 | **CTA** | 3–5 s | one clear next step |
 
-The hook decides most of the result, so we make many hooks (around 50) and few meats (3–5) and CTAs (1–3). Every
-part is written to fit with every other part: a hook ends on a neutral beat, a meat never refers back to a specific
-hook, a CTA works after any meat.
+The hook decides most of the result, so we make many hooks and few meats and CTAs. Every part is written to fit with
+every other part: a hook ends on a neutral beat, a meat never refers back to a specific hook, a CTA works after any
+meat. That is what lets us cut **every combination** of them into an ad.
 
-## Hook types we mix
+## Hooks across the five awareness levels
+Hooks are split **evenly** across the five levels of awareness (Eugene Schwartz's levels, which Hormozi uses), so
+every test shows which level of the market responds, not only which line:
+
+| level | the viewer… | the hook… | example (for a booking app) |
+|---|---|---|---|
+| **unaware** | doesn't see a problem yet | starts from a situation or result they recognize | "It's 11:40 pm. Someone wants to book you right now." |
+| **problem aware** | feels the pain, doesn't know solutions | names the pain in their words | "Still confirming appointments by phone?" |
+| **solution aware** | knows tools exist, hasn't picked one | shows a better way to solve it | "Clients can book themselves. Here's how that looks." |
+| **product aware** | knows us, isn't convinced | answers the objection, shows the product | "Think online booking is hard to set up? Watch." |
+| **most aware** | wants it, needs a reason now | offer, next step, urgency that is true | "Free for 30 days. Set it up today." |
+
+The number of hooks is always a multiple of 5 (2, 5 or 10 per level). `matrix.csv` stores each hook's `awareness`
+level and `type`, and reports add results up per level and per type.
+
+### Hook types we mix within each level
 - **Question** to the person with the problem ("Still answering the same customer question five times a day?")
 - **Call-out** of a group ("If you run a service business with fewer than 5 people…")
 - **Bold statement** that is true and checkable
@@ -22,44 +37,49 @@ hook, a CTA works after any meat.
 - **Result** the viewer wants, shown on screen
 - **Visual** pattern break: the first frame alone must be readable without sound
 
-Each hook is tagged with its type and angle in `matrix.csv`, so results show which types work, not just which line.
-
 ## Meats
 Different angles, not different edits: product demo, problem → solution, objection → answer, before/after, a day in
-the life. Only features visible on the site or in the designs, and only facts the user approved.
+the life. Each meat must work after a hook from any awareness level. Only features visible on the site or in the
+designs, and only facts the user approved.
 
-## Testing in stages
-1. **Hooks:** all hooks × the strongest meat × one CTA. Judge by hook rate (3-second views / impressions) and CTR.
-   Keep the top 5–10.
-2. **Meats:** winning hooks × 3–5 meats. Judge by hold rate (ThruPlays / 3-second views) and cost per lead.
-3. **CTAs:** winners × 1–3 CTAs. Judge by cost per lead.
-4. **Scale and refresh:** more budget for winners (by steps the user approves), new hooks as variations of the
-   winners, repeat.
+## Plan size: every combination, sized to the budget
+A round makes and tests **all** combinations: ads = hooks × meats × CTAs. The plan size sets those three numbers.
 
-Small budgets split stage 1 into batches so each ad gets enough impressions to judge.
-
-## Plan size (what your budget can carry)
-No mode ever runs every combination at once: stages run one after another and only a batch of ads is live at a time.
-
-| size | hooks | meats | CTAs | ads live at once | for |
+| size | hooks (per level) | meats | CTAs | ads in the round | estimated test cost* |
 |---|---|---|---|---|---|
-| **lite** | 10 | 1 | 1 | 5 | first test, small budget: stage 1 in two batches, stage 2 = top 2–3 hooks × 1 meat, no CTA stage |
-| **standard** | 25 | 3 | 2 | 10 | a steady weekly budget |
-| **full** | 50 | 5 | 3 | 15 | bigger budgets and a team that can review many scripts |
-| **auto** | from the budget | | | computed | see below |
+| **lite** | 10 (2) | 1 | 1 | **10** | 200 |
+| **standard** | 25 (5) | 2 | 1 | **50** | 1,000 |
+| **full** | 50 (10) | 5 | 3 | **750** | 15,000 |
+| **custom** | your numbers (multiple of 5) | 1–5 | 1–3 | hooks × meats × CTAs | |
+| **auto** | from the budget | | | as many as the budget carries | |
 
-`auto` computes how many ads can run in one batch:
-`batch = max_daily_budget × test_days / (impressions_per_ad × CPM / 1000)`.
-Example: a daily budget of 50, 4 test days, 1,000 impressions per ad and a CPM of 20 give 50 × 4 / 20 = 10 ads per
-batch. The CPM comes from the account's own results once there are any; before that the agent asks the user for an
-assumed CPM (`plan.assumed_cpm`) and says it is an assumption. The budget is always the user's decision; the agent
-only shows what a given budget can test.
+\* Arithmetic, not advice: ads × `impressions_per_ad` × CPM / 1000, here with 1,000 impressions per ad and an
+illustrative CPM of 20 in the account currency. The real CPM comes from the account once there is data; before that
+the agent asks for `plan.assumed_cpm` and says it is an assumption.
 
-A smaller plan also means less work before the first result: lite needs 10 hook modules, 1 meat and 1 CTA, which
-fit in one day of free AI voice-over.
+`auto` turns the budget into a plan: `max ads = max_daily_budget × test_days / (impressions_per_ad × CPM / 1000)`,
+then proposes hooks (a multiple of 5), meats and CTAs whose product fits. Example: 50 a day for 4 days at CPM 20 carries
+10 ads, which is lite. The budget is always the user's decision; the agent only shows what a budget can test.
+
+A smaller plan also means less work before the first result: lite needs 10 hook modules, 1 meat and 1 CTA, which fit
+in one day of free AI voice-over.
+
+## How a round runs in Meta
+- One campaign per round, **one ad set per awareness level** with equal budgets, so Meta cannot spend everything on
+  one level. Each ad set holds that level's hooks × all meats × all CTAs. If an ad set would exceed Meta's limit of
+  ads per ad set, it is split (the exact limit is checked against Meta before launch).
+- Meta still spends unevenly between ads inside an ad set. That is why results are read **per module**: a hook's
+  score adds up all its ads (every meat and CTA it was cut with), and the same for each meat, CTA and level.
+- What we judge by: hooks by hook rate (3-second views / impressions) and CTR; meats by hold rate (ThruPlays /
+  3-second views); CTAs and the whole ad by cost per lead.
+
+## Next round
+Keep the winning hooks, meats and CTAs, retire the rest, write new hooks as variations of the winners (still evenly
+across the levels, or weighted to the levels that won if the user agrees), and run the next round. Scaling a winner
+(more budget) is a separate decision the user approves with an amount.
 
 ## Naming
-`<stage>_<hook>_<meat>_<cta>_<format>`, e.g. `t1-hooks_H07_M2_C1_9x16`. The same value goes into `utm_content`, so
+`<round>_<level>_<hook>_<meat>_<cta>_<format>`, e.g. `r1_PA_H07_M2_C1_9x16` (levels: UN, PA, SA, PR, MA). The same value goes into `utm_content`, so
 Meta and Google Analytics results join on it.
 
 This plugin builds ads with the hook / meat / CTA structure popularized by Alex Hormozi. It is not affiliated with or

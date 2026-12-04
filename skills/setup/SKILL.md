@@ -48,8 +48,10 @@ Walk the user through `<PLUGIN>/docs/meta-setup.md` one section at a time. Then:
   `max_total_spend`. Explain that 0 means nothing can be switched on. Never suggest amounts as advice; if asked, say
   what the stage needs to be readable (roughly how many impressions per ad) and let the user decide.
 - Plan size: show the table from `<PLUGIN>/docs/method.md` ("Plan size") and let the user pick `plan.size`
-  (lite / standard / full / auto). Default lite for a first test. With auto, show the batch the limits give and
-  ask for an assumed CPM until the account has its own data.
+  (lite / standard / full / custom / auto). A round always tests every combination (hooks × meats × CTAs); hooks are
+  a multiple of 5, evenly across the awareness levels. Default lite for a first test. Show the number of ads and the
+  estimated test cost (arithmetic: ads × impressions_per_ad × CPM / 1000) and ask for an assumed CPM until the
+  account has its own data. With auto, show which combination the limits carry.
 - `auto_pause` stays `false` unless the user asks for it and approves concrete rules in `rules`.
 
 ## 5. Voice-over and music
