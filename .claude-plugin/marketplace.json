@@ -1,0 +1,12 @@
+{
+  "name": "ads-automation",
+  "description": "Ads automation plugin for Claude Code",
+  "owner": { "name": "patryk-grabowski-m", "url": "https://github.com/patryk-grabowski-m" },
+  "plugins": [
+    {
+      "name": "ads-automation",
+      "source": "./",
+      "description": "Hook / meat / CTA video ads for Facebook and Instagram: research, 50 hooks, scripts, modular videos, paused Meta campaigns, monitoring."
+    }
+  ]
+}

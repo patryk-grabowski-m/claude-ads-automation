@@ -1,0 +1,14 @@
+# keep renders, recordings, user files, browser sessions and keys out of git
+.cache/
+incoming/*
+!incoming/.gitkeep
+modules/*/*.mp4
+modules/*/*.wav
+modules/*/*.jpg
+modules/*/stills_*/
+ads/*.mp4
+ads/*.jpg
+ads/*.srt
+music/*.mp3
+music/*.wav
+music/*.m4a

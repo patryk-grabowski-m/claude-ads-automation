@@ -1,0 +1,90 @@
+"""Competitors' ads from the Meta Ad Library API (read-only).
+
+  python adlibrary.py "competitor name or keyword" [--country PL] [--all]   # search by text
+  python adlibrary.py --page 123456789 [--country PL]                         # one advertiser's page ID
+  python adlibrary.py --probe                                                 # does the API return commercial ads here?
+
+Saves raw results to <workspace>/research/adlibrary-<slug>.json and prints a short summary (advertiser, start date,
+how long it has been running, ad text, platforms). Long-running ads are the ones worth studying.
+
+Token: META_AD_LIBRARY_TOKEN, else META_ACCESS_TOKEN (environment or .env). The Ad Library API needs a Meta
+developer account with confirmed identity (docs/meta-setup.md). Outside the EU and the UK the API only returns ads
+about social issues, elections or politics; for other ads use the Ad Library website.
+"""
+import argparse, datetime as dt, json, re, sys
+
+import ws as W
+from meta import Meta, MetaError
+
+FIELDS = ["id", "page_id", "page_name", "ad_creation_time", "ad_delivery_start_time", "ad_delivery_stop_time",
+          "ad_creative_bodies", "ad_creative_link_titles", "ad_creative_link_descriptions", "ad_creative_link_captions",
+          "ad_snapshot_url", "publisher_platforms", "languages", "eu_total_reach"]
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:40] or "ads"
+
+
+def search(m, terms=None, page=None, country="PL", active=True, limit=200):
+    params = dict(ad_reached_countries=json.dumps([country]), ad_type="ALL",
+                  ad_active_status="ACTIVE" if active else "ALL", fields=FIELDS, limit=min(limit, 100))
+    if terms: params["search_terms"] = terms
+    if page: params["search_page_ids"] = json.dumps([str(page)])
+    out = []
+    for ad in m.pages("ads_archive", **params):
+        out.append(ad)
+        if len(out) >= limit: break
+    return out
+
+
+def days_running(ad):
+    start = ad.get("ad_delivery_start_time")
+    if not start: return None
+    stop = ad.get("ad_delivery_stop_time")
+    end = dt.date.fromisoformat(stop[:10]) if stop else dt.date.today()
+    return (end - dt.date.fromisoformat(start[:10])).days
+
+
+def summary(ads):
+    ads = sorted(ads, key=lambda a: days_running(a) or 0, reverse=True)
+    for a in ads:
+        body = " | ".join(a.get("ad_creative_bodies") or [])[:160].replace("\n", " ")
+        print(f"- {a.get('page_name')}  ·  {days_running(a)} d  ·  since {str(a.get('ad_delivery_start_time'))[:10]}"
+              f"  ·  {','.join(a.get('publisher_platforms') or [])}\n    {body}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Meta Ad Library (read-only)")
+    ap.add_argument("terms", nargs="?")
+    ap.add_argument("--page")
+    ap.add_argument("--country")
+    ap.add_argument("--all", action="store_true", help="include inactive ads")
+    ap.add_argument("--limit", type=int, default=200)
+    ap.add_argument("--probe", action="store_true")
+    a = ap.parse_args()
+    m = Meta(token_names=("META_AD_LIBRARY_TOKEN", "META_ACCESS_TOKEN"))
+    country = a.country or (W.config(m.ws).get("meta", {}).get("countries") or ["PL"])[0]
+    try:
+        if a.probe:
+            # a common commercial word: if only political/issue ads come back, commercial ads are not available here
+            ads = search(m, terms="software", country=country, limit=25)
+            print(f"{len(ads)} active ads for 'software' reaching {country}.")
+            summary(ads[:10])
+            print("Commercial ads are available through the API for this country." if ads else
+                  "Nothing returned: use the Ad Library website for this country, or check the token (identity confirmed?).")
+            return
+        if not (a.terms or a.page): ap.error("give search terms or --page")
+        ads = search(m, a.terms, a.page, country, not a.all, a.limit)
+    except MetaError as e:
+        sys.exit(str(e))
+    out = m.ws / "research" / f"adlibrary-{slug(a.terms or a.page)}.json"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(json.dumps({"query": {"terms": a.terms, "page": a.page, "country": country,
+                                         "fetched": dt.datetime.now().isoformat(timespec="seconds")},
+                               "ads": ads}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{len(ads)} ads -> {out}")
+    summary(ads)
+
+
+if __name__ == "__main__":
+    main()

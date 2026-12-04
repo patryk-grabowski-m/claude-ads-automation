@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Claude Ads Automation – ad template</title>
+<!-- Query: ?spec=<spec.js URL>&ui=<ui folder URL>&brand=<brand.js URL>&fmt=4x5|9x16&render=1&audio=<wav URL>&t=<s>
+     tools/render.py builds these URLs; open the page in a browser with the same query to preview. -->
+<link rel="stylesheet" href="styles.css">
+<script>
+  window.Q = new URLSearchParams(location.search);
+  window.UI_BASE = (Q.get('ui') || 'ui/').replace(/\/?$/, '/');
+  const src = u => document.write('<script src="' + u + '"><\/script>');
+  if (Q.get('brand')) src(Q.get('brand'));
+  src(UI_BASE + 'boxes.js');
+  src(Q.get('spec') || 'spec.js');
+</script>
+<script>
+  // brand font from Google Fonts (falls back to Inter / system fonts when offline)
+  const fam = (window.BRAND && BRAND.font) || 'Inter';
+  document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=' + encodeURIComponent(fam) + ':wght@400;500;600;700&display=block">');
+  document.documentElement.style.setProperty('--font', `'${fam}', Inter, system-ui, sans-serif`);
+  if (window.BRAND && BRAND.colors) for (const [k, v] of Object.entries(BRAND.colors)) document.documentElement.style.setProperty('--' + k, v);
+</script>
+</head>
+<body>
+<div id="viewport"><div id="stage"></div></div>
+<div id="controls">
+  <button id="play">▶ Play</button>
+  <input id="scrub" type="range" min="0" max="1000" value="0">
+  <span id="time">0.00 s</span>
+  <select id="fmtSel"><option>4x5</option><option>9x16</option></select>
+</div>
+<audio id="audio" preload="auto"></audio>
+<script src="engine.js"></script>
+<script src="kit.js"></script>
+<script src="template.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.env
+*.env
+!.env.example
+__pycache__/
+*.pyc
+.cache/
+node_modules/
+.DS_Store
+Thumbs.db
+PLAN.md

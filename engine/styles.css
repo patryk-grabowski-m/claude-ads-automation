@@ -1,0 +1,29 @@
+:root { --font: Inter, system-ui, sans-serif; --ink: #0B1B3B; --accent: #C9A46E; --bg: #F6F1E7; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #0b0b0f; }
+body { font-family: var(--font); -webkit-font-smoothing: antialiased; color: var(--ink); }
+
+#stage { position: relative; overflow: hidden; width: 1080px; height: 1350px; background: var(--bg); transform-origin: 0 0; }
+.scene { position: absolute; inset: 0; overflow: hidden; }
+.grain { position: absolute; inset: 0; z-index: 999; pointer-events: none; background-image: url(img/grain.png); opacity: .04; mix-blend-mode: overlay; }
+
+/* headlines */
+.hl2 .ml { overflow: hidden; padding-bottom: .16em; margin-bottom: -.06em; }
+.hl2 .li { font-family: var(--font); font-weight: 500; line-height: 1.08; letter-spacing: -.038em; color: var(--ink); white-space: nowrap; will-change: transform; }
+.hl2 .kk { font: 500 22px var(--font); letter-spacing: .3em; text-transform: uppercase; color: var(--ink); opacity: .55; padding-bottom: 20px; will-change: transform; }
+.hl2 .u { position: relative; display: inline-block; }
+.hl2 .ub { position: absolute; left: .02em; right: .02em; bottom: -.04em; height: .08em; border-radius: .04em; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* product cards */
+.cardv { position: absolute; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 28px 60px rgba(11,27,59,.13), 0 2px 8px rgba(11,27,59,.06); }
+.cursor { position: absolute; left: -6px; top: -4px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.25)); transform-origin: 6px 4px; }
+
+/* preview mode */
+#controls { display: none; width: 100%; padding: 10px 16px; gap: 12px; align-items: center; background: #161616; border-top: 1px solid #2a2a2a; font: 14px system-ui; color: #ddd; }
+body.preview { display: flex; flex-direction: column; align-items: center; height: 100vh; overflow: hidden; }
+body.preview #viewport { flex: 1; width: 100%; position: relative; overflow: hidden; }
+body.preview #stage { position: absolute; }
+body.preview #controls { display: flex; }
+#controls button, #controls select { background: #262626; color: #eee; border: 1px solid #3a3a3a; border-radius: 8px; padding: 6px 12px; font: inherit; cursor: pointer; }
+#scrub { flex: 1; min-width: 160px; }
+#time { font-variant-numeric: tabular-nums; min-width: 92px; text-align: right; }

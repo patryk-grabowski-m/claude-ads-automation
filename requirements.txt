@@ -1,0 +1,5 @@
+playwright>=1.40
+imageio-ffmpeg>=0.4.9
+numpy>=1.24
+pillow>=10.0
+google-analytics-data>=0.18   # only for GA4 reports

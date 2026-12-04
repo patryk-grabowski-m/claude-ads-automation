@@ -1,0 +1,70 @@
+{
+  "brand": {
+    "name": "Your Product",
+    "tagline": "",
+    "logo": "brand/logo.svg",
+    "logoWidth": 620,
+    "font": "Inter",
+    "colors": {
+      "bg": "#F6F1E7",
+      "bgEdge": "#ECE5D7",
+      "ink": "#0B1B3B",
+      "accent": "#C9A46E",
+      "screen": "#F3F5F9",
+      "onInk": "#FFFFFF"
+    },
+    "url": "example.com"
+  },
+  "language": "English",
+  "offer": {
+    "summary": "",
+    "note": "One or two sentences: what the ad sells, to whom, and the next step (demo, trial, purchase). Filled by the research skill, approved by the user."
+  },
+  "cta": {
+    "DEMO": { "text": "Book a demo", "url": "https://example.com/demo" },
+    "SIGNUP": { "text": "Start for free", "url": "https://example.com/signup" }
+  },
+  "formats": ["9x16", "4x5"],
+  "utm": {
+    "utm_source": "meta",
+    "utm_medium": "paid_social",
+    "utm_campaign": "ads_test",
+    "note": "utm_content is set per ad to its name, e.g. t1-hooks_H07_M2_C1_9x16"
+  },
+  "meta": {
+    "api_version": "v24.0",
+    "ad_account_id": "",
+    "page_id": "",
+    "instagram_user_id": "",
+    "pixel_id": "",
+    "objective": "OUTCOME_LEADS",
+    "optimization_event": "",
+    "countries": ["US"],
+    "note": "IDs only; the access token lives in .env as META_ACCESS_TOKEN. Check with: python <plugin>/tools/meta.py check"
+  },
+  "limits": {
+    "currency": "USD",
+    "max_daily_budget": 0,
+    "max_total_spend": 0,
+    "auto_pause": false,
+    "note": "Hard caps in the account currency. 0 = nothing can be switched on until the user sets them. tools/meta.py refuses any budget above max_daily_budget and stops activating ads once spend reaches max_total_spend. auto_pause = false: the agent only recommends pausing; with true it pauses ads by the rules the user approved in rules below."
+  },
+  "rules": {
+    "pause_after_spend_without_lead": 0,
+    "min_hook_rate": 0,
+    "note": "Pause rules in plain numbers, approved by the user. 0 = rule off."
+  },
+  "voiceover": {
+    "mode": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Kore",
+    "style": "",
+    "note": "Gemini free tier allows about 10 TTS requests a day: record all hooks as one script and split it (tools/tts.py does this). 'mode': 'manual' = you record the voice-over yourself."
+  },
+  "goals": {
+    "events": ["generate_lead"],
+    "note": "Pixel / GA4 event names that count as a lead."
+  },
+  "approved_facts": [],
+  "music_default": ""
+}
