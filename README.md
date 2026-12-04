@@ -9,9 +9,9 @@ Paid video ads for Facebook and Instagram with the **hook / meat / CTA** method 
 with you → generated videos or your own footage → ads assembled from modules → Meta campaigns created paused →
 monitoring and recommendations.**
 
-> **Status: early (v0.0.1).** Setup, the workspace, the video engine and read-only Meta tools (account check,
-> results, Ad Library) are here. Research, ideation, production, launching and optimization skills come next; see
-> the roadmap below.
+> **Status: early (v0.1.0).** Setup, research, ideation, scripts and production work: you get every ad of a round
+> as files with names and UTM links. Launching to Meta, monitoring and optimization come next (the Meta tools are
+> read-only for now).
 
 ## Safety first
 - New ads are always created **paused**. The agent never switches anything on by itself.
@@ -34,19 +34,20 @@ In Claude Code:
 /plugin marketplace add patryk-grabowski-m/claude-ads-automation
 /plugin install ads-automation@ads-automation
 ```
-Then ask Claude: **"set up ads"**.
+Then ask Claude: **"set up ads"**, then **"research my market"**, **"write hooks"**, **"write the scripts"**,
+**"make the ads"**.
 
 ## How it works
 | stage | skill | what happens |
 |---|---|---|
 | 0 | `setup` | workspace `ads/`, brand, offer, CTAs, spending limits, Meta account check |
-| 1 | `research` *(next)* | website, designs, your materials and competitors' ads → `research.md` |
-| 2 | `ideate` *(next)* | hooks evenly across 5 awareness levels, meats in the formats you pick (demonstration, educational, testimonial, story, faceless), CTAs; counts from the plan size → `matrix.csv` for you to edit |
-| 3 | `script` *(next)* | scripts for every module, refined with you |
-| 4 | `produce` *(next)* | generate (AI voice + product screens) or use your footage; modules → assembled ads with music and burned-in captions |
+| 1 | `research` | website, designs, your materials and competitors' ads → `research.md` |
+| 2 | `ideate` | hooks evenly across 5 awareness levels, meats in the formats you pick (demonstration, educational, testimonial, story, faceless), CTAs; counts from the plan size → `matrix.csv` for you to edit |
+| 3 | `script` | scripts for every module, refined with you |
+| 4 | `produce` | generate (AI voice + product screens) or use your footage; modules → assembled ads with music and burned-in captions |
 | 5 | `launch` *(planned)* | upload, campaigns / ad sets / ads created **paused**, summary for your approval |
 | 6 | `monitor` *(planned)* | daily results: spend, hook rate, hold rate, CTR, cost per lead |
-| 7 | `optimize` *(planned)* | what to pause, scale and rewrite; the next test stage; changes only after your OK |
+| 7 | `optimize` *(planned)* | what to pause, scale and rewrite; the next round; changes only after your OK |
 
 Every round tests **all combinations** (ads = hooks × meats × CTAs), and hooks are split evenly across the five
 awareness levels (unaware, problem aware, solution aware, product aware, most aware), one ad set per level. Pick a plan
@@ -58,8 +59,15 @@ size that fits your budget: **lite** 10 × 1 × 1 = 10 ads, **standard** 25 × 2
 python tools/meta.py check                 # token, permissions, ad account, pixel, Page, Instagram
 python tools/meta.py insights --days 7     # per-ad results with hook rate, hold rate, CPL
 python tools/adlibrary.py "keyword"        # competitors' active ads (EU/UK through the API)
-python tools/render.py ads/modules/<id>/spec.js --fmt 9x16 4x5
-python tools/tts.py ads/modules/<id>/voiceover.txt
+python tools/matrix.py check               # hooks per awareness level, meat formats, ads in the round, test cost
+python tools/matrix.py auto                # what your spending limits can test
+python tools/matrix.py combos r1           # every hook × meat × CTA -> ads/ads/r1/plan.csv
+python tools/vo_batch.py script --kind hook   # voice-over for many modules in one TTS request
+python tools/tts.py ads/.cache/vo/batch-1.txt
+python tools/vo_batch.py split ads/.cache/vo/batch-1.wav
+python tools/render.py ads/modules/<id>    # a generated module (engine) in all formats
+python tools/footage.py ads/incoming/clip.mp4 --id M2 --from 2 --to 28   # your footage as a module
+python tools/assemble.py r1                # all ads of the round, one music bed, captions burned in
 ```
 
 ## Workspace (in your project)
@@ -71,8 +79,8 @@ ads/
   matrix.csv      hooks, meats, CTAs with status
   scripts/        module scripts
   incoming/       your materials and footage
-  modules/        rendered modules
-  ads/            assembled ads
+  modules/<id>/   one folder per module: voice-over, spec.js or your footage, renders
+  ads/<round>/    assembled ads, plan.csv, manifest.csv
   tests.csv       test stages and results
   changes.csv     log of every change in Meta
   brand/ ui/ music/ research/ reports/

@@ -6,9 +6,9 @@ modules/*/*.mp4
 modules/*/*.wav
 modules/*/*.jpg
 modules/*/stills_*/
-ads/*.mp4
-ads/*.jpg
-ads/*.srt
+ads/*/*.mp4
+ads/*/*.jpg
+ads/*/*.srt
 music/*.mp3
 music/*.wav
 music/*.m4a
