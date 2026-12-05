@@ -22,7 +22,9 @@ pacing), never copy another advertiser's words, footage or design.
   before any other research: competitors, words and patterns all depend on it.
 - **The exact name** of what the round sells. A company with several products or sides (a marketplace and a tool
   for its sellers, an app and its business edition) often uses one name for both: write in `research.md` which name
-  the ads use for the product and when, if ever, the other name may appear.
+  the ads use for the product and when, if ever, the other name may appear. When the product does more than its
+  headline feature, position it by the broader value (a calendar for the whole team that also takes online bookings,
+  not only a booking tool): it gives a bigger reason to buy and reaches both one-person and team buyers.
 - Read `SITE_URL` (home, product, pricing, sign-up, FAQ, about) and `DESIGNS_URL` (product screens). A Claude
   design canvas or artifact link: read it with the artifact tools (list its files, save the screens you need into
   `ads/incoming/designs/`) and extract the visible text, so the scripts only show features that exist. Numbers,

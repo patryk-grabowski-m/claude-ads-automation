@@ -41,6 +41,21 @@ first.
 - Within a level mix hook types (question, call-out, statement, story, list, contrarian, result, visual) and angles
   from the research; no two hooks should say the same thing in other words. Most of each level's hooks are proven,
   the experimental ones are spread across the levels.
+- Variety is the point of a round of many combinations. Don't drop a hook only because its topic is close to
+  another; keep it when it brings its own scene, emotion, motive or opening. Spread the motives (losing customers or
+  money, time, the customer's convenience, image, control, ease of setup, privacy, the team, after hours) and the
+  ways of opening (provocative question, contrast, short story, challenge, surprising statement, demonstration,
+  number), not only "You…" and "Your customers…". Include the customer's customer: how their client books, step by
+  step.
+- Judge every hook on three questions: is it understood on the first hearing? do the first 2–3 s give a reason to
+  keep watching? does it bring its own test hypothesis (scene, emotion, motive, opening)?
+- Careful wording: no promise beyond the product ("you do nothing" → "no manual reminders"); don't imply the
+  viewer's staff is useless ("even without a receptionist"); say what works around the clock (the booking, not the
+  person); no absolutes ("no more phone calls" → "fewer calls just to set a time"); security and privacy only as
+  the product's documentation states it; no assumption about the viewer that may be false ("You don't lack
+  clients", "some of them won't call back"); no statistic from another industry in a hook, it pulls attention away
+  from the offer; in languages where verbs show gender, address the viewer in forms that fit everyone ("during your
+  hearing", not a masculine "when you were in court").
 - Use the audience's words from the research. Two parts: the grab, the first sentence, lands in 1–3 s (best in the
   first second; about 8 words at most), then context and the promise, 3–5 s more (about 20 words in all). On screen:
   the grab in at most 7 words, readable without sound in the first frame.
