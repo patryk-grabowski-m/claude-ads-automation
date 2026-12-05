@@ -18,7 +18,9 @@ Show the approved modules in a table and ask the user, per module or for a whole
 Write the answer into `matrix.csv -> source` (`generate` / `user`). Testimonials are always `user`.
 Recordings of a person with a code card before each take: `python "<PLUGIN>/tools/teardown.py" ads/incoming/<folder>
 --no-ai` gives a contact sheet per file; read the cards on it to match files and takes to modules, and ask the user
-which take is best when it is not clear.
+which take is best when it is not clear. When the whole pool was recorded, give the user a pick list (module → its
+takes, with file and time) before rendering; set the picked rows `approved`, the rest `rejected`, and `plan.custom`
+to the picked numbers (`matrix.py check`), then render only the picked modules.
 
 ## 2. Voice-over for generated modules (batches)
 The free Gemini tier allows about 10 TTS requests a day, so modules are recorded together:

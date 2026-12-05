@@ -13,8 +13,9 @@ first.
 ## 1. Size of the round
 - **A pool to pick from** (when the user wants to choose rather than test everything): write a bigger matrix, e.g.
   the full size, all `draft`; the user picks the best, those become `approved` and the rest `rejected`; then set
-  `plan.size` (or `plan.custom`) to the picked numbers. Pick on paper before anything is recorded or rendered: it
-  saves the presenter's time and the render.
+  `plan.size` (or `plan.custom`) to the picked numbers. Picking on paper before anything is recorded saves the
+  presenter's time; or the person records the whole pool and the user picks from the takes (ask which). Either way,
+  pick before rendering.
 - `python "<PLUGIN>/tools/matrix.py" auto` shows what the limits can test (if a CPM is known). Show the user the plan
   table from `docs/method.md` with the number of ads and the estimated test cost, and confirm `plan.size` (and
   `plan.custom` numbers). The budget is the user's call; don't recommend amounts.

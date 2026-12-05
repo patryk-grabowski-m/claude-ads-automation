@@ -45,6 +45,10 @@ VISUAL: three missed-call cards land one by one (Calls_1..3)
   upright, lavalier mic, eyes at the upper third and the face in the middle (the 4:5 crop and the app's buttons at
   the bottom), light from the front, no client data in the background, first word in the first second, 2–3 takes,
   and a card with the module code held to the lens before each take so the files can be matched to modules.
+  When they record the whole pool, order the guide by place and props (desk, with the phone, other places, meats,
+  CTAs, voice only), not by awareness level, as a checklist, and add printable code cards
+  (`ads/scripts/<round>-cards.html`, a few large codes per A4 page). Mark lines that wait for a fact check: they
+  are recorded but used only once the fact is approved.
 
 ## 2. Combination check
 Read at least 5 random combinations hook → meat → CTA, one from every awareness level, as one ad. Fix seams: a meat
