@@ -20,6 +20,9 @@ pacing), never copy another advertiser's words, footage or design.
 - **Who is the round for?** Many sites serve more than one audience (customers and partners, buyers and sellers,
   consumers and businesses). Ask the user which one this round targets and which product or feature it sells
   before any other research: competitors, words and patterns all depend on it.
+- **The exact name** of what the round sells. A company with several products or sides (a marketplace and a tool
+  for its sellers, an app and its business edition) often uses one name for both: write in `research.md` which name
+  the ads use for the product and when, if ever, the other name may appear.
 - Read `SITE_URL` (home, product, pricing, sign-up, FAQ, about) and `DESIGNS_URL` (product screens). A Claude
   design canvas or artifact link: read it with the artifact tools (list its files, save the screens you need into
   `ads/incoming/designs/`) and extract the visible text, so the scripts only show features that exist. Numbers,

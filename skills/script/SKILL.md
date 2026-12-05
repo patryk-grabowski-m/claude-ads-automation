@@ -33,6 +33,19 @@ VISUAL: three missed-call cards land one by one (Calls_1..3)
   competitor's script copied or translated.
 - Only features visible in the designs or on the site, only `approved_facts` numbers.
 
+### A real person on camera (founder, owner, employee)
+- Write lines the person can say as themselves: first person ("I'll show you", "we built"), their way of speaking,
+  nothing they could not truthfully say about themselves (role, story, numbers: ask). In languages where the past
+  tense or nouns show gender, avoid those forms until you know how the person speaks about themselves.
+- Hooks: the first frame is an action or a prop, not a person getting ready (holding the phone to the lens, closing
+  the office door); note the prop per hook.
+- Meats: mark each line `K` (to camera) or `E` (screen on the picture, their voice goes on). They say the whole meat
+  to camera; the edit covers the `E` lines with product screens.
+- Write a recording guide next to the scripts (`ads/scripts/<round>-recording.md`, in the user's language): phone
+  upright, lavalier mic, eyes at the upper third and the face in the middle (the 4:5 crop and the app's buttons at
+  the bottom), light from the front, no client data in the background, first word in the first second, 2–3 takes,
+  and a card with the module code held to the lens before each take so the files can be matched to modules.
+
 ## 2. Combination check
 Read at least 5 random combinations hook → meat → CTA, one from every awareness level, as one ad. Fix seams: a meat
 that repeats the hook, a CTA that contradicts the meat, a jump in tone. Note the total length (aim 20–40 s).
@@ -41,5 +54,7 @@ that repeats the hook, a CTA that contradicts the meat, a jump in tone. Note the
 Show the document, ask for changes, iterate. Then, for every approved module:
 - `ads/modules/<id>/voiceover.txt` — the VO lines, one sentence per line (generated voice), or nothing (footage with
   its own sound, or no VO).
+- A person on camera: set `matrix.csv -> source = user` for their modules and `config.json -> voiceover.mode =
+  manual` if any generated module uses their voice.
 - `ads/modules/<id>/notes.md` — the block from the review document.
 Next skill: `produce`.

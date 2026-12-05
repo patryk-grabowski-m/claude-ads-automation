@@ -11,6 +11,10 @@ and, for a later round, `ads/tests.csv` (what won and lost). No proven patterns 
 first.
 
 ## 1. Size of the round
+- **A pool to pick from** (when the user wants to choose rather than test everything): write a bigger matrix, e.g.
+  the full size, all `draft`; the user picks the best, those become `approved` and the rest `rejected`; then set
+  `plan.size` (or `plan.custom`) to the picked numbers. Pick on paper before anything is recorded or rendered: it
+  saves the presenter's time and the render.
 - `python "<PLUGIN>/tools/matrix.py" auto` shows what the limits can test (if a CPM is known). Show the user the plan
   table from `docs/method.md` with the number of ads and the estimated test cost, and confirm `plan.size` (and
   `plan.custom` numbers). The budget is the user's call; don't recommend amounts.
@@ -39,6 +43,8 @@ first.
 - Use the audience's words from the research. Spoken: 2–4 s (about 6–12 words). On screen: at most 7 words, readable
   without sound in the first frame.
 - A hook ends on a neutral beat so any meat can follow it.
+- A hook is heard with no context: say who does what to whom. Not "The reminder goes out by itself, the day before"
+  (which reminder? before what?), but "Your client gets a text the day before the appointment".
 - Meta ad policy: don't assert or imply personal attributes ("Are you in debt?", "You have diabetes?"), no
   before/after body claims, no fake buttons or notifications. Call out situations, not the person's traits
   ("Running a 3-person office?" is fine).
