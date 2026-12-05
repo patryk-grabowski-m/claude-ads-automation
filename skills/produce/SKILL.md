@@ -36,7 +36,7 @@ The free Gemini tier allows about 10 TTS requests a day, so modules are recorded
 ## 3. Generated modules
 For each: `ads/modules/<id>/spec.js` from `ads/modules/_template/spec.example.js` and the scene list in
 `<PLUGIN>/engine/template.js` (header comment). Rules:
-- Hook: one scene (`hook`, `screen` or `cards`), 3–5 s, the headline is the on-screen text from the script; the first
+- Hook: one scene (`hook`, `screen` or `cards`), 3–8 s (the grab in the first 1–3 s), the headline is the on-screen text from the script; the first
   frame must already show the message (no fade from empty).
 - Meat: the scenes from the script, line by line, on the real product screens (`ads/ui/`).
 - CTA: one `final` scene with the CTA text and URL text; the end card holds at least 2 s.

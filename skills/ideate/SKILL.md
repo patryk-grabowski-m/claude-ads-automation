@@ -41,9 +41,10 @@ first.
 - Within a level mix hook types (question, call-out, statement, story, list, contrarian, result, visual) and angles
   from the research; no two hooks should say the same thing in other words. Most of each level's hooks are proven,
   the experimental ones are spread across the levels.
-- Use the audience's words from the research. Spoken: 3–5 s (about 8–15 words). On screen: at most 7 words, readable
-  without sound in the first frame.
-- A hook has one job: win the first second of attention. The first two or three words carry it: a moment ("23:40.",
+- Use the audience's words from the research. Two parts: the grab, the first sentence, lands in 1–3 s (best in the
+  first second; about 8 words at most), then context and the promise, 3–5 s more (about 20 words in all). On screen:
+  the grab in at most 7 words, readable without sound in the first frame.
+- A hook has one job: win the first second of attention. The grab's first two or three words carry it: a moment ("23:40.",
   "You're in court and…"), a number, a pain the viewer recognizes, a direct question about their situation, a
   surprising contrast. Never open with a feature, a term or the product name (except a question to people who already
   know it: "Know Acme Booking?"). A feature or a term (cancel anytime, one demo, everything in one calendar) is not a

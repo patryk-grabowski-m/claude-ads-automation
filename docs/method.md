@@ -4,7 +4,7 @@ An ad is three parts cut together:
 
 | part | length | job |
 |---|---|---|
-| **Hook** | 3–5 s | stop the scroll, call out the right person, promise the payoff |
+| **Hook** | 3–8 s | the grab in the first 1–3 s stops the scroll; then context and the promise |
 | **Meat** | 15–30 s | make them want it: the problem, the product solving it, proof, the objection answered |
 | **CTA** | 3–5 s | one clear next step |
 
