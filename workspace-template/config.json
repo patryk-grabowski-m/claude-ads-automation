@@ -103,6 +103,8 @@
       "DEMO"
     ],
     "meat_formats_note": "Pick from DEMO (demonstration), EDU (educational), TEST (testimonial: real material only), STORY (story), FACE0 (faceless). With several meats use different formats.",
+    "experiment_share": 0.3,
+    "experiment_share_note": "Share of hooks and of meats that may try something new (basis = experiment), rounded down; the rest are built on proven patterns: our own best ads and competitors' long-running ads (research.md -> Proven patterns). 0.3: lite = 7 proven + 3 experimental hooks, 1 proven meat.",
     "awareness_levels": [
       "UN",
       "PA",

@@ -12,6 +12,27 @@ The hook decides most of the result, so we make many hooks and few meats and CTA
 every other part: a hook ends on a neutral beat, a meat never refers back to a specific hook, a CTA works after any
 meat. That is what lets us cut **every combination** of them into an ad.
 
+## Proven first, then experiments
+A round is not a lottery of new ideas. Most hooks and meats are built on **what already works**, and only a part
+tries something new:
+
+| basis | where it comes from | share |
+|---|---|---|
+| **proven** | our own best ads (`meta.py top`: hook rate, hold rate, CTR, cost per lead), winners of earlier rounds, and competitors' **long-running** ads, at home and abroad (an ad that runs 30+ days is probably paying for itself) | the rest |
+| **experiment** | a new angle: a gap nobody uses, a pattern seen abroad but not at home yet, a bold idea | `plan.experiment_share`, default 30% (rounded down) |
+
+With the default, lite has 7 proven and 3 experimental hooks and one proven meat; standard 18 + 7 hooks and 2 proven
+meats; full 35 + 15 hooks and 4 + 1 meats. Research writes the **proven patterns** (P01, P02…) into `research.md`;
+each proven hook or meat names its pattern in `matrix.csv -> inspired_by`, and `matrix.py check` refuses a matrix
+with too many experiments or a proven module without a source. A pattern is the idea and the structure (the type of
+hook, the angle, the order of beats, the pacing), written again for our product in our own words. We never copy
+another advertiser's script, footage or claims.
+
+Foreign markets matter because ideas are often proven in bigger markets (the US, the UK, Germany) before they reach a
+smaller one: a pattern that has run for months abroad and nobody uses at home is proven and new to our audience at
+the same time. A new advertiser with no ads of their own starts from competitors only; from the second round our
+own winners come first.
+
 ## Hooks across the five awareness levels
 Hooks are split **evenly** across the five levels of awareness (Eugene Schwartz's levels, which Hormozi uses), so
 every test shows which level of the market responds, not only which line:

@@ -28,6 +28,9 @@ VISUAL: three missed-call cards land one by one (Calls_1..3)
   - STORY: situation → turning point → result; if not a true story, wording that makes it an example.
   - FACE0: text, screens and motion carry it; VO optional (then on-screen text tells the whole story).
 - **CTAs**: one VO line + button text + URL text from `config.json -> cta`, 3–5 s, the end card holds ≥ 2 s.
+- Proven modules (`basis = proven`) keep the structure of their pattern (`inspired_by`, see `research.md -> Proven
+  patterns`): the type of opening, the order of beats, the pacing. The words, visuals and claims are ours; never a
+  competitor's script copied or translated.
 - Only features visible in the designs or on the site, only `approved_facts` numbers.
 
 ## 2. Combination check

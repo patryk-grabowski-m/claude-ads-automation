@@ -4,6 +4,7 @@ passes spend=True, which only launch.py does after the limits check and the user
 
   python meta.py check                     # token, scopes, ad account, page, Instagram account, pixel
   python meta.py insights --days 7         # per-ad results incl. video metrics (hook rate, hold rate, CPL)
+  python meta.py top --by hook_rate --n 10 [--download]   # the account's best past ads, for research
   python meta.py get <path> [field,...]    # raw read of any object, e.g.  get act_123/campaigns name,status
 
 The token is read from META_ACCESS_TOKEN (environment or .env) and is never printed.
@@ -175,6 +176,26 @@ def check(m):
     return ok
 
 
+def ad_row(r, lead_events):
+    """One insights row -> spend, impressions, 3-second views, ThruPlays, clicks, leads and the rates."""
+    imp = float(r.get("impressions", 0) or 0)
+    acts = r.get("actions", [])
+    v3 = action_value(acts, "video_view")                      # 3-second video views
+    thru = action_value(r.get("video_thruplay_watched_actions"), "video_view")
+    leads = sum(action_value(acts, k) for k in ["lead", "offsite_conversion.fb_pixel_lead", *lead_events,
+                                               *[f"offsite_conversion.fb_pixel_custom.{e}" for e in lead_events]])
+    spend = float(r.get("spend", 0) or 0)
+    return {
+        "ad_name": r.get("ad_name"), "ad_id": r.get("ad_id"), "spend": spend, "impressions": int(imp),
+        "views_3s": int(v3), "thruplays": int(thru), "clicks": int(float(r.get("inline_link_clicks", 0) or 0)),
+        "leads": leads,
+        "hook_rate": round(v3 / imp, 4) if imp else None,
+        "hold_rate": round(thru / v3, 4) if v3 else None,
+        "ctr": float(r.get("ctr", 0) or 0) / 100,
+        "cpl": round(spend / leads, 2) if leads else None,
+    }
+
+
 def insights(m, days):
     act = m.act()
     if not act: sys.exit("config.json -> meta.ad_account_id is empty")
@@ -186,27 +207,70 @@ def insights(m, days):
         today = dt.date.today()
         params["time_range"] = json.dumps({"since": str(today - dt.timedelta(days=days)), "until": str(today)})
     lead_events = W.config(m.ws).get("goals", {}).get("events", [])
-    rows = []
-    for r in m.pages(f"{act}/insights", **params):
-        imp = float(r.get("impressions", 0) or 0)
-        acts = r.get("actions", [])
-        v3 = action_value(acts, "video_view")                      # 3-second video views
-        thru = action_value(r.get("video_thruplay_watched_actions"), "video_view")
-        leads = sum(action_value(acts, k) for k in ["lead", "offsite_conversion.fb_pixel_lead", *lead_events,
-                                                   *[f"offsite_conversion.fb_pixel_custom.{e}" for e in lead_events]])
-        spend = float(r.get("spend", 0) or 0)
-        rows.append({
-            "ad_name": r.get("ad_name"), "ad_id": r.get("ad_id"), "spend": spend, "impressions": int(imp),
-            "views_3s": int(v3), "thruplays": int(thru), "clicks": int(float(r.get("inline_link_clicks", 0) or 0)),
-            "leads": leads,
-            "hook_rate": round(v3 / imp, 4) if imp else None,
-            "hold_rate": round(thru / v3, 4) if v3 else None,
-            "ctr": float(r.get("ctr", 0) or 0) / 100,
-            "cpl": round(spend / leads, 2) if leads else None,
-        })
+    rows = [ad_row(r, lead_events) for r in m.pages(f"{act}/insights", **params)]
     print(json.dumps(rows, ensure_ascii=False, indent=1))
     if not rows: print("(no ads with delivery in this period)", file=sys.stderr)
     return rows
+
+
+TOP_KEYS = {"hook_rate": True, "hold_rate": True, "ctr": True, "cpl": False}   # True = higher is better
+
+
+def top(m, by, n, min_imp, download):
+    """The account's best past ads (all campaigns, all time) with their copy, for research: what already works."""
+    act = m.act()
+    if not act: sys.exit("config.json -> meta.ad_account_id is empty")
+    lead_events = W.config(m.ws).get("goals", {}).get("events", [])
+    rows = [ad_row(r, lead_events) for r in m.pages(f"{act}/insights", level="ad", fields=INSIGHT_FIELDS,
+                                                       date_preset="maximum", limit=200)]
+    have = [r for r in rows if r["impressions"] >= min_imp]
+    if not have:
+        print(f"No past ads with at least {min_imp} impressions in {act}: nothing of our own to learn from yet. "
+              "Research then relies on competitors (and on the user's ads from other channels in incoming/own-ads/).")
+        return []
+    # rank by the chosen metric; every ad also gets its rank on each metric, so a hook that stops people but
+    # never converts is visible as such
+    for k, high in TOP_KEYS.items():
+        vals = sorted([r for r in have if r[k] is not None], key=lambda r: r[k], reverse=high)
+        for i, r in enumerate(vals, 1): r[f"rank_{k}"] = f"{i}/{len(vals)}"
+    best = sorted([r for r in have if r[by] is not None], key=lambda r: r[by], reverse=TOP_KEYS[by])[:n]
+    out_dir = m.ws / "research" / "own-ads"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for r in best:
+        try:
+            ad = m.get(r["ad_id"], fields="name,created_time,effective_status,preview_shareable_link,"
+                                          "creative{title,body,video_id,thumbnail_url,object_story_spec,asset_feed_spec}")
+        except MetaError as e:
+            r["error"] = str(e); continue
+        cr = ad.get("creative") or {}
+        vd = (cr.get("object_story_spec") or {}).get("video_data") or {}
+        feed = cr.get("asset_feed_spec") or {}
+        r.update(created=str(ad.get("created_time", ""))[:10], status=ad.get("effective_status"),
+                 preview=ad.get("preview_shareable_link"),
+                 primary_text=cr.get("body") or vd.get("message") or " | ".join(b.get("text", "") for b in feed.get("bodies", [])),
+                 headline=cr.get("title") or vd.get("title") or " | ".join(t.get("text", "") for t in feed.get("titles", [])),
+                 video_id=cr.get("video_id") or vd.get("video_id")
+                 or next((v.get("video_id") for v in feed.get("videos", [])), None),
+                 thumbnail=cr.get("thumbnail_url"))
+        if download and r.get("video_id"):
+            try:
+                src = m.get(str(r["video_id"]), fields="source").get("source")
+                if src:
+                    f = out_dir / f"{r['ad_id']}.mp4"
+                    with urllib.request.urlopen(src, timeout=300) as resp: f.write_bytes(resp.read())
+                    r["video_file"] = str(f)
+            except (MetaError, urllib.error.URLError, OSError) as e:
+                r["video_error"] = str(e)[:200]
+    (out_dir / "top.json").write_text(json.dumps({"by": by, "min_impressions": min_imp, "ads_with_data": len(have),
+                                                 "best": best}, ensure_ascii=False, indent=1), encoding="utf-8")
+    for i, r in enumerate(best, 1):
+        rates = "  ".join(f"{k} {r[k]:.2%}" if k != "cpl" else f"cpl {r[k]}" for k in TOP_KEYS if r.get(k) is not None)
+        print(f"{i:2d}. {r['ad_name']}  ({r['impressions']} impr., spend {r['spend']:.2f})  {rates}")
+        if r.get("headline") or r.get("primary_text"):
+            print(f"    {(r.get('headline') or '')[:60]!r} / {(r.get('primary_text') or '')[:120]!r}")
+        if r.get("video_file"): print(f"    video: {r['video_file']}  (python teardown.py \"{r['video_file']}\")")
+    print(f"-> {out_dir / 'top.json'}  ({len(have)} ads with at least {min_imp} impressions)")
+    return best
 
 
 def main():
@@ -214,12 +278,18 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("check")
     p = sub.add_parser("insights"); p.add_argument("--days", type=int, default=7)
+    p = sub.add_parser("top", help="best past ads of the account (all time), with their copy and videos")
+    p.add_argument("--by", choices=list(TOP_KEYS), default="hook_rate")
+    p.add_argument("--n", type=int, default=10)
+    p.add_argument("--min-impressions", type=int, default=1000)
+    p.add_argument("--download", action="store_true", help="save the videos to research/own-ads/ for teardown.py")
     p = sub.add_parser("get"); p.add_argument("path"); p.add_argument("fields", nargs="?")
     a = ap.parse_args()
     m = Meta()
     try:
         if a.cmd == "check": sys.exit(0 if check(m) else 1)
         if a.cmd == "insights": insights(m, a.days)
+        if a.cmd == "top": top(m, a.by, a.n, a.min_impressions, a.download)
         if a.cmd == "get": print(json.dumps(m.get(a.path, fields=a.fields), ensure_ascii=False, indent=1))
     except MetaError as e:
         sys.exit(str(e))

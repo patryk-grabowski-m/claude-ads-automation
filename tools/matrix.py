@@ -7,7 +7,12 @@
 matrix.csv columns: id, kind (hook | meat | cta), awareness (hooks: UN PA SA PR MA), type (hooks: question,
 call-out, statement, story, list, contrarian, result, visual; meats: DEMO EDU TEST STORY FACE0), text, angle,
 link (CTAs: key in config.json -> cta), source (generate | user), status (draft | approved | rejected | winner |
-retired), notes.
+retired), basis (hooks and meats: proven | experiment), inspired_by (proven: the patterns it is built on, e.g. P03 from
+research.md, an own ad, a winner of an earlier round), notes.
+
+Proven and experiment: most hooks and meats are built on what already works (our own best ads and competitors'
+long-running ads, research.md -> Proven patterns); at most plan.experiment_share of them (default 0.3, rounded down)
+try something new.
 """
 import argparse, csv, itertools, math, sys
 from collections import Counter
@@ -18,6 +23,16 @@ import ws as W
 LEVELS = {"UN": "unaware", "PA": "problem aware", "SA": "solution aware", "PR": "product aware", "MA": "most aware"}
 FORMATS = {"DEMO": "demonstration", "EDU": "educational", "TEST": "testimonial", "STORY": "story", "FACE0": "faceless"}
 LIVE = {"approved", "winner"}
+BASIS = ("proven", "experiment")
+
+
+def experiment_share(cfg):
+    v = cfg.get("plan", {}).get("experiment_share")
+    return 0.3 if v is None or v == "" else float(v)
+
+
+def max_experiments(n, share):
+    return int(math.floor(n * share + 1e-9))
 
 
 def load(ws):
@@ -74,6 +89,22 @@ def check(ws, cfg, rows):
         problems.append("several meats share a format while other chosen formats are unused")
     for r in ctas:
         if r["link"] not in cfg.get("cta", {}): problems.append(f"{r['id']}: link must be a key of config.json -> cta")
+    # proven vs experiment
+    share = experiment_share(cfg)
+    basis_line = []
+    for kind, group in (("hooks", hooks), ("meats", meats)):
+        for r in group:
+            b = r.get("basis", "")
+            if b not in BASIS: problems.append(f"{r['id']}: basis must be proven or experiment")
+            elif b == "proven" and not r.get("inspired_by"):
+                problems.append(f"{r['id']}: proven needs inspired_by (a pattern from research.md, an own ad or a winner)")
+        exp = sum(1 for r in group if r.get("basis") == "experiment")
+        cap = max_experiments(len(group), share)
+        if exp > cap:
+            problems.append(f"{exp} experimental {kind} of {len(group)}: at most {cap} ({share:.0%}, plan.experiment_share); "
+                            "base the rest on proven patterns")
+        if group: basis_line.append(f"{kind} proven {sum(1 for r in group if r.get('basis') == 'proven')}, "
+                                    f"experiment {exp} (max {cap})")
     # against the plan size
     size, n = plan_numbers(cfg)
     if n:
@@ -84,6 +115,7 @@ def check(ws, cfg, rows):
     print("hooks per level: " + ", ".join(f"{k} {lv.get(k, 0)}" for k in LEVELS))
     print("meats per format: " + (", ".join(f"{k} {v}" for k, v in fm.items()) or "-"))
     print(f"CTAs: {len(ctas)}")
+    if basis_line: print(f"basis ({share:.0%} experiments allowed): " + "; ".join(basis_line))
     print(f"ads in the round: {len(hooks)} × {len(meats)} × {len(ctas)} = {ads}  "
           f"(× {len(cfg.get('formats', ['9x16']))} formats = {ads * len(cfg.get('formats', ['9x16']))} files)")
     c = cost(cfg, ads)
@@ -137,7 +169,7 @@ def combos(ws, cfg, rows, rnd):
     if not (hooks and meats and ctas): sys.exit("Need at least one approved hook, meat and CTA (status approved).")
     utm = {k: v for k, v in cfg.get("utm", {}).items() if k.startswith("utm_")}
     out = ws / "ads" / rnd; out.mkdir(parents=True, exist_ok=True)
-    fields = ["ad_name", "round", "awareness", "hook", "meat", "meat_format", "cta", "format", "url"]
+    fields = ["ad_name", "round", "awareness", "hook", "meat", "meat_format", "cta", "format", "hook_basis", "meat_basis", "url"]
     n = 0
     with (out / "plan.csv").open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields); w.writeheader()
@@ -146,7 +178,8 @@ def combos(ws, cfg, rows, rnd):
                 name = f"{rnd}_{h['awareness']}_{h['id']}_{m['id']}_{c['id']}_{fmt}"
                 url = with_utm(cfg["cta"][c["link"]]["url"], {**utm, "utm_content": name})
                 w.writerow({"ad_name": name, "round": rnd, "awareness": h["awareness"], "hook": h["id"], "meat": m["id"],
-                            "meat_format": m["type"], "cta": c["id"], "format": fmt, "url": url})
+                            "meat_format": m["type"], "cta": c["id"], "format": fmt,
+                            "hook_basis": h.get("basis", ""), "meat_basis": m.get("basis", ""), "url": url})
                 n += 1
     print(f"{len(hooks)} × {len(meats)} × {len(ctas)} = {len(hooks) * len(meats) * len(ctas)} ads, {n} files -> {out / 'plan.csv'}")
 
