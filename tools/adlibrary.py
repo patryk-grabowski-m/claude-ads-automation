@@ -61,8 +61,9 @@ def summary(ads, min_days=0):
 
 
 def web_url(terms=None, page=None, country="ALL"):
-    """The public Ad Library website for a search: active ads, all types, videos only."""
-    q = {"active_status": "active", "ad_type": "all", "country": country, "media_type": "video"}
+    """The public Ad Library website for a search: active ads, all types, videos only, most impressions first."""
+    q = {"active_status": "active", "ad_type": "all", "country": country, "media_type": "video",
+         "sort_data[direction]": "desc", "sort_data[mode]": "total_impressions"}
     if page: q.update(view_all_page_id=str(page), search_type="page")
     else: q.update(q=terms or "", search_type="keyword_unordered")
     return "https://www.facebook.com/ads/library/?" + urllib.parse.urlencode(q)

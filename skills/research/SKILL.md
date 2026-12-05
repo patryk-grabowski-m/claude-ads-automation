@@ -17,7 +17,13 @@ built on proven patterns (our best ads, competitors' long-running ads), and only
 pacing), never copy another advertiser's words, footage or design.
 
 ## 1. The product and the offer
-- Read `SITE_URL` (home, product, pricing, sign-up, FAQ, about) and `DESIGNS_URL` (product screens).
+- **Who is the round for?** Many sites serve more than one audience (customers and partners, buyers and sellers,
+  consumers and businesses). Ask the user which one this round targets and which product or feature it sells
+  before any other research: competitors, words and patterns all depend on it.
+- Read `SITE_URL` (home, product, pricing, sign-up, FAQ, about) and `DESIGNS_URL` (product screens). A Claude
+  design canvas or artifact link: read it with the artifact tools (list its files, save the screens you need into
+  `ads/incoming/designs/`) and extract the visible text, so the scripts only show features that exist. Numbers,
+  names and prices in designs are usually placeholders: never quote them.
 - Read everything in `ads/incoming/`: offers, price lists, decks, transcripts, customer emails the user chose to
   share. Material with customers' personal data: use only the insight, never names or details.
 - Fill **Offer**: what is sold, to whom, the next step and what it costs the customer (money, time, effort).
@@ -44,6 +50,9 @@ proven patterns will come from competitors, then go on.
 - Ask the user for 3–8 **local** competitors (the country in `meta.countries`) and 3–5 **foreign** ones: bigger
   markets in the same category, usually the US, the UK and Germany, where ideas are often tested before they reach
   smaller markets. Suggest names from a web search and let the user confirm the list.
+- Add 2–3 **analogues**: companies selling the same mechanism to another profession in our market (e.g. for a
+  booking tool for accountants: booking tools for doctors or hair salons). When direct competitors barely advertise, their
+  long-running ads are often the best proven patterns at home. Mark them as analogues in the table.
 - **Ad Library API** (if `adlibrary.py --probe` worked in setup), for EU and UK markets:
   `python "<PLUGIN>/tools/adlibrary.py" "<name>" --country PL DE --min-days 30` or `--page <page id>`; raw data in
   `ads/research/`. The API does not return commercial ads shown only outside the EU and the UK.
@@ -51,6 +60,15 @@ proven patterns will come from competitors, then go on.
   `python "<PLUGIN>/tools/adlibrary.py" "<name>" --web --country US` prints the link; open it in the browser you
   have (it is public, no login needed). If it asks for a login or you have no browser, ask the user to open the link
   and save the competitors' best videos or screenshots to `ads/incoming/competitors/<name>/`.
+  - Results load a few seconds after the page; the site sorts by impressions. Read them as text in one pass (a
+    short script in the page that splits the text on the library ID and keeps advertiser, start date, video
+    length, ad text, headline) rather than page by page, and keep the ids for the source column.
+  - Keyword search is fuzzy (a brand name also matches cars, films, people): keep only cards whose advertiser is
+    the competitor. No active ads is a finding too; write it down.
+  - Use one browser tab of your own (by its id) and don't run another agent in the same browser at the same time:
+    they switch each other's tabs.
+  - Without saved videos and `GEMINI_API_KEY` you see the text, not the first 3 seconds: say in research.md that
+    the patterns rest on copy, headline and length. Downloading a competitor's video needs the user's OK.
 - Study the **long-running** video ads first: an ad that has run 30+ days, or an idea with many variants, is
   probably paying for itself. For each one note the first 3 seconds, the meat format and structure, the CTA and the
   offer. Saved videos: `python "<PLUGIN>/tools/teardown.py" ads/incoming/competitors/`.

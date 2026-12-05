@@ -55,6 +55,11 @@ Story without a true story from the user = a clearly illustrative scenario, neve
 ## 4. CTAs
 1–3, each linked to a key of `config.json -> cta` (column `link`). One clear next step, 3–5 s, the same promise as the
 landing page.
+- Testing landing pages (e.g. a demo form vs a product page) means one CTA per page, so every extra page multiplies
+  the ads (25 × 2 × 2 = 100). Tell the user the count and offer the alternatives: fewer hooks, one meat, or the page
+  test in a later round with the winning hooks.
+- Open each landing page before writing the CTA: a page that is missing (404) or promises something the user
+  ruled out (an old offer) must be fixed before launch; tell the user.
 
 ## 5. Write and review
 - Write `ads/matrix.csv` (columns in `<PLUGIN>/tools/matrix.py`), ids H01…, M1…, C1…, `status = draft`, `source` =
