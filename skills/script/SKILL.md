@@ -18,7 +18,7 @@ ON SCREEN: Still confirming | appointments **by phone**?
 VISUAL: three missed-call cards land one by one (Calls_1..3)
 ```
 
-- **Hooks**: one VO sentence (two short ones at most), on-screen text ≤ 7 words, the first frame must work muted.
+- **Hooks**: the scene and the payoff in two or three short VO sentences at most, on-screen text ≤ 7 words, the first frame must work muted.
 - **Meats**: 4–8 VO lines, one sentence per line, 15–30 s; visual per line (product screen + camera move, cards,
   the user's footage with in/out times). Format rules:
   - DEMO: problem → the product doing it step by step → result, on real screens.

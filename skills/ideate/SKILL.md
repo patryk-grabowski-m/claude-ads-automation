@@ -41,9 +41,14 @@ first.
 - Within a level mix hook types (question, call-out, statement, story, list, contrarian, result, visual) and angles
   from the research; no two hooks should say the same thing in other words. Most of each level's hooks are proven,
   the experimental ones are spread across the levels.
-- Use the audience's words from the research. Spoken: 2–4 s (about 6–12 words). On screen: at most 7 words, readable
+- Use the audience's words from the research. Spoken: 3–5 s (about 8–15 words). On screen: at most 7 words, readable
   without sound in the first frame.
-- A hook ends on a neutral beat so any meat can follow it.
+- Concrete and sensible, a picture the viewer sees at once: a moment from their day ("You're in court and a client
+  calls for the third time", "7:52, the office still closed, and a client has already booked Thursday") and what
+  the product does about it, said plainly. No vague objects ("Setup takes weeks?" setup of what? "this", "it",
+  "give them a choice" of what?), no wordplay or metaphor the viewer has to decode.
+- A hook ends on the payoff (what the viewer gets) or a bridge that promises it ("Did you know it can be easier?"),
+  never on the bare problem: a problem left hanging reads oddly before some meats.
 - A hook is heard with no context: say who does what to whom. Not "The reminder goes out by itself, the day before"
   (which reminder? before what?), but "Your client gets a text the day before the appointment".
 - Meta ad policy: don't assert or imply personal attributes ("Are you in debt?", "You have diabetes?"), no

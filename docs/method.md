@@ -4,12 +4,12 @@ An ad is three parts cut together:
 
 | part | length | job |
 |---|---|---|
-| **Hook** | 2–4 s | stop the scroll and call out the right person |
+| **Hook** | 3–5 s | stop the scroll, call out the right person, promise the payoff |
 | **Meat** | 15–30 s | make them want it: the problem, the product solving it, proof, the objection answered |
 | **CTA** | 3–5 s | one clear next step |
 
 The hook decides most of the result, so we make many hooks and few meats and CTAs. Every part is written to fit with
-every other part: a hook ends on a neutral beat, a meat never refers back to a specific hook, a CTA works after any
+every other part: a hook ends on the payoff or a bridge to it, a meat never refers back to a specific hook, a CTA works after any
 meat. That is what lets us cut **every combination** of them into an ad.
 
 ## Proven first, then experiments
