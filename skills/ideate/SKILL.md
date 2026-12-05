@@ -43,6 +43,12 @@ first.
   the experimental ones are spread across the levels.
 - Use the audience's words from the research. Spoken: 3–5 s (about 8–15 words). On screen: at most 7 words, readable
   without sound in the first frame.
+- A hook has one job: win the first second of attention. The first two or three words carry it: a moment ("23:40.",
+  "You're in court and…"), a number, a pain the viewer recognizes, a direct question about their situation, a
+  surprising contrast. Never open with a feature, a term or the product name (except a question to people who already
+  know it: "Know Acme Booking?"). A feature or a term (cancel anytime, one demo, everything in one calendar) is not a
+  hook on its own: start from the viewer's worry or moment it answers ("Don't want a contract for years? …"). Test
+  each hook alone, with nothing after it: would the viewer know what it is about and want the next sentence?
 - Concrete and sensible, a picture the viewer sees at once: a moment from their day ("You're in court and a client
   calls for the third time", "7:52, the office still closed, and a client has already booked Thursday") and what
   the product does about it, said plainly. No vague objects ("Setup takes weeks?" setup of what? "this", "it",
