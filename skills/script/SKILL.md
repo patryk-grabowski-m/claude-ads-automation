@@ -57,6 +57,11 @@ VISUAL: three missed-call cards land one by one (Calls_1..3)
 ## 2. Combination check
 Read at least 5 random combinations hook → meat → CTA, one from every awareness level, as one ad. Fix seams: a meat
 that repeats the hook, a CTA that contradicts the meat, a jump in tone. Note the total length (aim 20–40 s).
+When a group of hooks promises something a meat doesn't show (hooks about the team calendar before a meat that
+shows only booking), add one bridge line to the meat that pays off the other theme; don't drop the pairs. Every hook
+has to meet every meat so hooks and meats can be compared fairly: holes in the grid mix a hook's effect with its
+meat's. In the review document add a table of the most natural hook → meat pairings, as a hint for picking, not a
+rule.
 
 ## 3. Refine with the user
 Show the document, ask for changes, iterate. Then, for every approved module:
