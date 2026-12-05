@@ -48,7 +48,9 @@ VISUAL: three missed-call cards land one by one (Calls_1..3)
   When they record the whole pool, order the guide by place and props (desk, with the phone, other places, meats,
   CTAs, voice only), not by awareness level, as a checklist, and add printable code cards
   (`ads/scripts/<round>-cards.html`, a few large codes per A4 page). Mark lines that wait for a fact check: they
-  are recorded but used only once the fact is approved.
+  are recorded but used only once the fact is approved. Tell them they may reword a line to sound like themselves
+  (keep the meaning, the hook's first words and any facts) and note the change next to the code: captions are made
+  from the text, so it has to match what they said.
 
 ## 2. Combination check
 Read at least 5 random combinations hook → meat → CTA, one from every awareness level, as one ad. Fix seams: a meat
