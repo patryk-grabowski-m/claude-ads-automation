@@ -58,7 +58,9 @@ cannot switch anything on. You can also set an account spending limit in Ads Man
 - **EU targeting** (Digital Services Act): `dsa_beneficiary` (who the ad promotes, usually your brand or company) and
   `dsa_payor` (who pays). Launch refuses to start without them when any EU country is targeted.
 - `ad_copy` (text around the video, the same in every ad of a round) and each CTA's `button`.
-- `launch.max_ads_per_adset`: a level with more ads is split into several ad sets with the level's budget shared.
+- `launch.adset_by`: `persona` (default; one ad set per persona when every hook has one) or `level` (one per
+  awareness level).
+- `launch.max_ads_per_adset`: a persona (or level) with more ads is split into even ad sets sharing its budget.
 
 Advantage+ creative enhancements (automatic music, text, cropping) may be switched on by Meta by default. They change
 your video, which muddies a creative test: check the ads in Ads Manager after `create` (they are paused) and switch off

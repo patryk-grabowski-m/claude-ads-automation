@@ -84,7 +84,7 @@ proven patterns will come from competitors, then go on.
 From sections 2 and 3, write **Proven patterns** (P01, P02…): one line per pattern that already works, e.g.
 "question naming a daily annoyance, then a 3-step demo on the phone", with the example it comes from (our ad with its
 numbers, or the competitor, market and days running), its awareness level and hook type or meat format. Aim for at
-least as many hook patterns as the plan has proven hooks per level × 5 (a pattern may serve several hooks), and a
+least one hook pattern for every persona and level the plan uses (a pattern may serve several hooks), and a
 pattern for each chosen meat format. Mark patterns seen abroad but not yet at home: they are proven elsewhere and
 new to our audience. Ideation builds the proven hooks and meats on these ids.
 
@@ -94,10 +94,15 @@ new to our audience. Ideation builds the proven hooks and meats on these ids.
 - Fill **Audience** (2–5 segments), **Problems and desires**, **Objections** (with the answer we can *show*: a
   screen, a feature, a guarantee the site offers).
 
-## 6. Awareness map
-For each of the five levels (unaware, problem aware, solution aware, product aware, most aware) write 2–3 lines: what
-a person at that level believes, what they need to hear first, and what the product can show them. Ideation
-uses this map to spread hooks evenly.
+## 6. Personas and the awareness map
+- Turn the segments into **Personas** (usually 3–6): an id of letters, digits or "-" (it goes into ad names, e.g.
+  `solo`, `team`), who they are, their situation in one scene, the pain in their words, what they want, the main
+  objection, and the product feature that answers it. Each persona must be a different buyer, not the same buyer with
+  another feature: different scene, pain and promise. Only segments the research shows; no invented numbers.
+- For each persona pick **3 to 5 awareness levels** (unaware, problem aware, solution aware, product aware, most
+  aware) where it has something to say, usually neighbouring ones, and for each of those levels write 1–2 lines: what
+  that person believes at that level, what they need to hear first, and what the product can show them.
+- Ideation writes the hooks per persona on these levels, the same number on each.
 
 ## 7. Proof and gaps
 - **Proof we can use**: only what is on the site or in the designs, or what the user confirms. Propose facts for

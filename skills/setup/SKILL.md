@@ -50,7 +50,8 @@ Walk the user through `<PLUGIN>/docs/meta-setup.md` one section at a time. Then:
   what the stage needs to be readable (roughly how many impressions per ad) and let the user decide.
 - Plan size: show the table from `<PLUGIN>/docs/method.md` ("Plan size") and let the user pick `plan.size`
   (lite / standard / full / custom / auto). A round always tests every combination (hooks × meats × CTAs); hooks are
-  a multiple of 5, evenly across the awareness levels. Default lite for a first test. Show the number of ads and the
+  written per persona, each persona on 3 to 5 awareness levels with the same number on each (personas × levels ×
+  hooks per level). Default lite for a first test. Show the number of ads and the
   estimated test cost (arithmetic: ads × impressions_per_ad × CPM / 1000) and ask for an assumed CPM until the
   account has its own data. With auto, show which combination the limits carry.
 - Meat formats: let the user pick `plan.meat_formats` from demonstration, educational, testimonial, story, faceless

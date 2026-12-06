@@ -33,7 +33,7 @@ GOALS = {  # objective -> (optimization_goal, needs a pixel, default event)
     "OUTCOME_TRAFFIC": ("LANDING_PAGE_VIEWS", False, None),
 }
 CHANGES = ["time", "action", "object_type", "object_id", "field", "before", "after", "approved_by", "approval_quote"]
-TESTS = ["round", "ad_name", "awareness", "hook", "meat", "cta", "format", "meta_adset_id", "meta_ad_id", "status",
+TESTS = ["round", "ad_name", "persona", "awareness", "hook", "meat", "cta", "format", "meta_adset_id", "meta_ad_id", "status",
          "spend", "impressions", "views_3s", "thruplays", "clicks", "leads", "hook_rate", "hold_rate", "ctr", "cpl",
          "conclusion"]
 
@@ -101,6 +101,13 @@ def other_rounds(ws, rnd, dry):
     return out
 
 
+def adset_key(cfg, rows):
+    """persona when the hooks have personas (launch.adset_by "persona", the default), else awareness."""
+    want = (cfg.get("launch", {}).get("adset_by") or "persona").lower()
+    if want == "persona" and all(r.get("persona") for r in rows): return "persona"
+    return "awareness"
+
+
 def build_plan(ws, cfg, rnd, daily):
     """Everything launch needs, computed offline from config.json, plan.csv and the assembled files."""
     errors, warns = [], []
@@ -113,22 +120,24 @@ def build_plan(ws, cfg, rnd, daily):
     missing = [r["ad_name"] for r in rows if not (d / f"{r['ad_name']}.mp4").exists()]
     if missing: errors.append(f"{len(missing)} ad files not assembled yet, e.g. {missing[0]}.mp4 (run assemble.py {rnd})")
 
-    # ad sets: one per awareness level, split into chunks of max_ads_per_adset
+    # ad sets: one per persona (or per awareness level), split into chunks of max_ads_per_adset
     per = int(cfg.get("launch", {}).get("max_ads_per_adset") or 50)
-    levels = [lv for lv in LEVELS if any(r["awareness"] == lv for r in rows)]
-    levels += sorted({r["awareness"] for r in rows} - set(levels))
+    by = adset_key(cfg, rows)
+    groups = list(dict.fromkeys(r[by] for r in rows))
+    if by == "awareness": groups = [lv for lv in LEVELS if lv in groups] + sorted(set(groups) - set(LEVELS))
     adsets = []
-    for lv in levels:
-        names = [r["ad_name"] for r in rows if r["awareness"] == lv]
+    for g in groups:
+        names = [r["ad_name"] for r in rows if r[by] == g]
         n = math.ceil(len(names) / per)
+        size = math.ceil(len(names) / n)            # even chunks: 60 ads -> 30 + 30, not 50 + 10
         for i in range(n):
-            adsets.append({"name": f"{rnd}_{lv}" + (f"_{i + 1}" if n > 1 else ""), "level": lv, "chunks": n,
-                           "ads": names[i * per:(i + 1) * per]})
-    # equal budget per level, split equally inside a level
+            adsets.append({"name": f"{rnd}_{g}" + (f"_{i + 1}" if n > 1 else ""), "group": g, "chunks": n,
+                           "ads": names[i * size:(i + 1) * size]})
+    # equal budget per persona (or level), split equally inside it
     if daily <= 0: errors.append("--daily must be above 0")
-    per_level = daily / max(1, len(levels))
+    per_group = daily / max(1, len(groups))
     for a in adsets:
-        a["daily_minor"] = minor(per_level / a["chunks"], cur)
+        a["daily_minor"] = minor(per_group / a["chunks"], cur)
         a["daily"] = from_minor(a["daily_minor"], cur)
     total = round(sum(a["daily"] for a in adsets), 2)
     small = [a for a in adsets if a["daily"] < 1]
@@ -200,8 +209,10 @@ def build_plan(ws, cfg, rnd, daily):
         "adset_common": {"optimization_goal": goal, "billing_event": "IMPRESSIONS", "bid_strategy": "LOWEST_COST_WITHOUT_CAP",
                          "destination_type": "WEBSITE", "promoted_object": promoted, "targeting": targeting,
                          "dsa_beneficiary": meta.get("dsa_beneficiary") or None, "dsa_payor": meta.get("dsa_payor") or None},
-        "adsets": [{k: a[k] for k in ("name", "level", "daily", "daily_minor", "ads")} for a in adsets],
-        "ads": {r["ad_name"]: {k: r[k] for k in ("awareness", "hook", "meat", "cta", "format", "url")} for r in rows},
+        "adset_by": by,
+        "adsets": [{k: a[k] for k in ("name", "group", "daily", "daily_minor", "ads")} for a in adsets],
+        "ads": {r["ad_name"]: {"persona": r.get("persona", ""), **{k: r[k] for k in ("awareness", "hook", "meat", "cta", "format", "url")}}
+                for r in rows},
         "ctas": ctas, "errors": errors, "warnings": warns, "ready": not errors,
     }
 
@@ -211,7 +222,8 @@ def print_plan(p):
     print(f"Round {p['round']}: campaign \"{p['campaign']['name']}\" ({p['campaign']['objective']}, "
           f"optimised for {p['adset_common']['optimization_goal']}"
           + (f" {p['adset_common']['promoted_object'].get('custom_event_type')}" if p['adset_common']['promoted_object'] else "") + ")")
-    print(f"{len(p['ads'])} ads in {len(p['adsets'])} ad sets, everything created PAUSED:")
+    print(f"{len(p['ads'])} ads in {len(p['adsets'])} ad sets (one per {p.get('adset_by', 'awareness')}, equal budgets), "
+          "everything created PAUSED:")
     for a in p["adsets"]:
         print(f"  {a['name']:<14} {len(a['ads']):>4} ads   {money(a['daily'], cur):>14} a day")
     print(f"Daily total {money(p['daily'], cur)}; test {p['test_days']} days -> at most about {money(p['test_cost_max'], cur)} "
@@ -368,7 +380,7 @@ def cmd_create(ws, cfg, a):
         if st["adsets"].get(s["name"], {}).get("id"): continue
         sid = m.post(f"{act}/adsets", spend=True, name=s["name"], campaign_id=st["campaign"]["id"], status="PAUSED",
                      daily_budget=s["daily_minor"], **common)["id"]
-        st["adsets"][s["name"]] = {"id": sid, "level": s["level"], "daily": s["daily"], "status": "PAUSED"}; f.save(st)
+        st["adsets"][s["name"]] = {"id": sid, "group": s["group"], "daily": s["daily"], "status": "PAUSED"}; f.save(st)
         f.log("create", "adset", sid, "daily_budget", "", f"{s['daily']} {p['currency']} (PAUSED)", q)
     # 5. creatives and ads
     meta = cfg.get("meta", {})
@@ -391,7 +403,8 @@ def cmd_create(ws, cfg, a):
             ad.update(adset=sname, status="PAUSED"); f.save(st)
             f.log("create", "ad", ad["ad_id"], "status", "", "PAUSED", q)
             print(f"[ad {i}/{len(p['ads'])}] {n}", flush=True)
-        rows.append({"round": a.round, "ad_name": n, "awareness": info["awareness"], "hook": info["hook"], "meat": info["meat"],
+        rows.append({"round": a.round, "ad_name": n, "persona": info.get("persona", ""), "awareness": info["awareness"],
+                     "hook": info["hook"], "meat": info["meat"],
                      "cta": info["cta"], "format": info["format"], "meta_adset_id": st["adsets"][ad["adset"]]["id"],
                      "meta_ad_id": ad["ad_id"], "status": "paused"})
     f.tests_upsert(rows)
@@ -433,10 +446,11 @@ def cmd_budget(ws, cfg, a):
     if not st: sys.exit("Nothing created yet")
     m = connect(ws, f)
     cur = st["currency"]
-    n_levels = len({s["level"] for s in st["adsets"].values()})
+    grp = lambda s: s.get("group") or s.get("level")          # "level" in rounds launched before personas
+    n_groups = len({grp(s) for s in st["adsets"].values()})
     chunks = {}
-    for s in st["adsets"].values(): chunks[s["level"]] = chunks.get(s["level"], 0) + 1
-    new = {k: from_minor(minor(a.daily / n_levels / chunks[s["level"]], cur), cur) for k, s in st["adsets"].items()}
+    for s in st["adsets"].values(): chunks[grp(s)] = chunks.get(grp(s), 0) + 1
+    new = {k: from_minor(minor(a.daily / n_groups / chunks[grp(s)], cur), cur) for k, s in st["adsets"].items()}
     total = round(sum(new.values()), 2)
     need_quote(a.approve, a.daily)
     left = int(cfg.get("plan", {}).get("test_days") or st["test_days"])

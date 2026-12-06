@@ -60,7 +60,7 @@ sound is kept as the module's voice.
    voice clear over the music, nothing cut mid-word.
 3. All: `python "<PLUGIN>/tools/assemble.py" <round>` → `ads/ads/<round>/<ad_name>.mp4` + `manifest.csv`
    (-16 LUFS, captions burned in; `--captions srt` keeps them as separate files instead).
-4. Send the user 2–3 sample ads (different awareness levels and formats) and the manifest summary: number of ads,
+4. Send the user 2–3 sample ads (different personas, awareness levels and formats) and the manifest summary: number of ads,
    lengths, music. Fix what they ask for; a fix in a module needs only that module re-rendered and its ads
    re-assembled (`--only <id>`).
 

@@ -55,12 +55,13 @@ VISUAL: three missed-call cards land one by one (Calls_1..3)
   from the text, so it has to match what they said.
 
 ## 2. Combination check
-Read at least 5 random combinations hook → meat → CTA, one from every awareness level, as one ad. Fix seams: a meat
+Read at least 5 random combinations hook → meat → CTA, one from every persona and every awareness level used, as one ad. Fix seams: a meat
 that repeats the hook, a CTA that contradicts the meat, a jump in tone. Note the total length (aim 20–40 s).
 When a group of hooks promises something a meat doesn't show (hooks about the team calendar before a meat that
 shows only booking), add one bridge line to the meat that pays off the other theme; don't drop the pairs. Every hook
 has to meet every meat so hooks and meats can be compared fairly: holes in the grid mix a hook's effect with its
-meat's. In the review document add a table of the most natural hook → meat pairings, as a hint for picking, not a
+meat's. A persona meat meets only its persona's hooks; read it after one hook of each of that persona's levels.
+In the review document add a table of the most natural hook → meat pairings, as a hint for picking, not a
 rule.
 
 ## 3. Refine with the user

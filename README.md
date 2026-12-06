@@ -16,8 +16,9 @@ one to three calls to action, cut **every combination** into a finished video, a
   meats of a round build on those; only a share you set (30% by default) tries something new.
 - **Research done for you.** It reads your site, designs and materials, takes apart the best videos second by second
   and collects the words your customers use, into one `research.md` you can correct.
-- **Hooks for every stage of awareness.** From people who don't see the problem yet to people ready to buy, split
-  evenly, so each test shows which part of your market responds, not only which line.
+- **Hooks per persona, for every stage of awareness.** Each kind of buyer gets its own hooks on 3 to 5 levels, from
+  people who don't see the problem yet to people ready to buy, split evenly, so each test shows which buyer and which
+  part of your market respond, not only which line, and Meta gets really different ads to work with.
 - **Finished videos, not only scripts.** AI voice-over and animated screens of your product, or your own footage,
   assembled with one music bed and burned-in captions, in 9:16 and 4:5.
 - **Every combination tested.** 10 hooks × 1 meat × 1 CTA = 10 ads for a first test, up to 50 × 5 × 3 = 750,
@@ -78,15 +79,16 @@ Then ask Claude: **"set up ads"**, then **"research my market"**, **"write hooks
 |---|---|---|
 | 0 | `setup` | workspace `ads/`, brand, offer, CTAs, spending limits, Meta account check |
 | 1 | `research` | your best past ads, competitors' long-running ads at home and abroad, website, designs, materials → `research.md` with proven patterns |
-| 2 | `ideate` | hooks evenly across 5 awareness levels, meats in the formats you pick (demonstration, educational, testimonial, story, faceless), CTAs; mostly built on proven patterns, a set share experimental; counts from the plan size → `matrix.csv` for you to edit |
+| 2 | `ideate` | hooks per persona, evenly across 3–5 awareness levels each, meats in the formats you pick (demonstration, educational, testimonial, story, faceless), CTAs; mostly built on proven patterns, a set share experimental; counts from the plan size → `matrix.csv` for you to edit |
 | 3 | `script` | scripts for every module, refined with you |
 | 4 | `produce` | generate (AI voice + product screens) or use your footage; modules → assembled ads with music and burned-in captions |
-| 5 | `launch` | upload, campaign / ad set per awareness level / ads created **paused**; switched on, budget changed or paused only after your OK with the amount, within your limits |
+| 5 | `launch` | upload, campaign / ad set per persona / ads created **paused**; switched on, budget changed or paused only after your OK with the amount, within your limits |
 | 6 | `monitor` *(planned)* | daily results: spend, hook rate, hold rate, CTR, cost per lead |
 | 7 | `optimize` *(planned)* | what to pause, scale and rewrite; the next round; changes only after your OK |
 
-Every round tests **all combinations** (ads = hooks × meats × CTAs), and hooks are split evenly across the five
-awareness levels (unaware, problem aware, solution aware, product aware, most aware), one ad set per level. Pick a plan
+Every round tests **all combinations** (ads = hooks × meats × CTAs). Hooks are written per persona, each persona on 3
+to 5 awareness levels (unaware, problem aware, solution aware, product aware, most aware) with the same number on
+each, e.g. 5 personas × 3 levels × 2 hooks = 30; one ad set per persona. Pick a plan
 size that fits your budget: **lite** 10 × 1 × 1 = 10 ads, **standard** 25 × 2 × 1 = 50, **full** 50 × 5 × 3 = 750,
 **custom**, or **auto** (computed from your daily budget and CPM); see [docs/method.md](docs/method.md).
 
@@ -98,7 +100,7 @@ python tools/meta.py top --by hook_rate --download   # your best past ads, with 
 python tools/adlibrary.py "keyword" --country PL DE --min-days 30   # competitors' long-running ads (EU/UK API)
 python tools/adlibrary.py "keyword" --web --country US   # Ad Library website link, any country
 python tools/teardown.py ads/research/own-ads/   # a video ad second by second: hook, meat, CTA, transcript
-python tools/matrix.py check               # hooks per awareness level, meat formats, ads in the round, test cost
+python tools/matrix.py check               # hooks per persona and awareness level, meat formats, ads in the round, test cost
 python tools/matrix.py auto                # what your spending limits can test
 python tools/matrix.py combos r1           # every hook × meat × CTA -> ads/ads/r1/plan.csv
 python tools/vo_batch.py script --kind hook   # voice-over for many modules in one TTS request

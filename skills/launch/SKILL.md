@@ -1,6 +1,6 @@
 ---
 name: launch
-description: Uploads an assembled ad round to Meta (Facebook and Instagram) – one campaign, one ad set per awareness level with equal budgets, every hook × meat × CTA ad – created PAUSED, then switched on only after the user approves the daily amount, within the hard limits in config.json; also changes budgets, pauses and reports delivery problems. Use when someone says "launch the round", "upload the ads", "/launch", "switch the ads on", "change the budget", "pause the ads", or after produce.
+description: Uploads an assembled ad round to Meta (Facebook and Instagram) – one campaign, one ad set per persona (or per awareness level when the hooks have no personas) with equal budgets, every hook × meat × CTA ad – created PAUSED, then switched on only after the user approves the daily amount, within the hard limits in config.json; also changes budgets, pauses and reports delivery problems. Use when someone says "launch the round", "upload the ads", "/launch", "switch the ads on", "change the budget", "pause the ads", or after produce.
 ---
 
 # Launch

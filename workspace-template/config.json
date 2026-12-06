@@ -115,7 +115,7 @@
     "test_days": 4,
     "impressions_per_ad": 1000,
     "assumed_cpm": 0,
-    "note": "size = lite | standard | full | custom | auto. A round makes and tests every combination: ads = hooks x meats x ctas. Hooks are a multiple of 5, split evenly across the awareness levels (UN unaware, PA problem aware, SA solution aware, PR product aware, MA most aware); one ad set per level with equal budgets. auto = max ads from max_daily_budget * test_days / (impressions_per_ad * cpm / 1000), with the account's real CPM once there is data, else assumed_cpm. See docs/method.md."
+    "note": "size = lite | standard | full | custom | auto. A round makes and tests every combination: ads = hooks x meats x ctas. Hooks are written per persona (research.md -> Personas, column persona in matrix.csv): each persona on 3 to 5 awareness levels (UN unaware, PA problem aware, SA solution aware, PR product aware, MA most aware), the same number of hooks in every persona and level, so hooks = personas x levels x hooks per level (e.g. 5 x 3 x 2 = 30); one ad set per persona with equal budgets. auto = max ads from max_daily_budget * test_days / (impressions_per_ad * cpm / 1000), with the account's real CPM once there is data, else assumed_cpm. See docs/method.md."
   },
   "rules": {
     "pause_after_spend_without_lead": 0,
@@ -140,7 +140,8 @@
   "cta_note": "button = the Meta call-to-action button (LEARN_MORE, SIGN_UP, BOOK_NOW, GET_QUOTE, CONTACT_US, ...). Optional per CTA: headline, primary_text, description (else ad_copy below).",
   "launch": {
     "max_ads_per_adset": 50,
+    "adset_by": "persona",
     "campaign_name": "",
-    "note": "One ad set per awareness level, split into several when a level has more ads than max_ads_per_adset (Meta allows 50 per ad set). campaign_name empty = <round>_<utm_campaign>."
+    "note": "adset_by persona = one ad set per persona (when every hook has one), level = one per awareness level; split into even ad sets when one has more ads than max_ads_per_adset (Meta allows 50 per ad set). campaign_name empty = <round>_<utm_campaign>."
   }
 }

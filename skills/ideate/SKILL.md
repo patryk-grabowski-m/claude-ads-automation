@@ -1,6 +1,6 @@
 ---
 name: ideate
-description: Writes the ad matrix for a round – hooks spread evenly across the five awareness levels, meats in the formats the user picked (demonstration, educational, testimonial, story, faceless) and CTAs – most of them built on proven patterns (the user's best ads, competitors' long-running ads at home and abroad) and only a set share experimental, sized by the plan (lite, standard, full, custom, auto), into matrix.csv for the user to edit. Use when someone says "write hooks", "new ad round", "/ideate", or after research.
+description: Writes the ad matrix for a round – hooks per persona, each persona on 3 to 5 awareness levels with the same number of hooks on each, meats in the formats the user picked (demonstration, educational, testimonial, story, faceless) and CTAs – most of them built on proven patterns (the user's best ads, competitors' long-running ads at home and abroad) and only a set share experimental, sized by the plan (lite, standard, full, custom, auto), into matrix.csv for the user to edit. Use when someone says "write hooks", "new ad round", "/ideate", or after research.
 ---
 
 # Ideate
@@ -20,7 +20,12 @@ first.
   table from `docs/method.md` with the number of ads and the estimated test cost, and confirm `plan.size` (and
   `plan.custom` numbers). The budget is the user's call; don't recommend amounts.
 - Confirm `plan.meat_formats`. Testimonial only with real material in `ads/incoming/`.
-- Every combination will be made and tested: ads = hooks × meats × CTAs.
+- Every combination will be made and tested: ads = hooks × meats × CTAs (a meat written for one persona goes only
+  with that persona's hooks).
+- Confirm the personas (from `research.md -> Personas`), the levels of each (3 to 5) and the hooks per level, so
+  hooks = personas × levels × hooks per level (e.g. 5 × 3 × 2 = 30). More different personas give Meta more really
+  different ads; a small niche audience can't carry hundreds of ads, so keep the round to what `auto` shows and add
+  new hooks in later rounds. With one persona, its hooks may leave the persona column empty.
 - Confirm `plan.experiment_share` (default 0.3): the share of hooks and of meats that may try something new; the
   rest are built on proven patterns. Show what it means for this plan (lite: 7 proven + 3 experimental hooks, the
   one meat proven).
@@ -32,15 +37,18 @@ first.
   and the structure (type of hook, angle, order of beats, pacing) and write it for our product and audience in our
   own words; never copy or translate a competitor's script word for word, never reuse their footage or claims.
 - **Experimental** (`basis = experiment`): a new angle, usually from the **Gaps** or a pattern nobody uses yet;
-  at most `plan.experiment_share` of the hooks and of the meats (rounded down), spread across the levels.
+  at most `plan.experiment_share` of the hooks and of the meats (rounded down), spread across the personas and levels.
 - Without any ads of our own (first round of a new advertiser), proven patterns come from competitors only. Say so
   to the user.
 
-## 2. Hooks (multiple of 5, evenly across the levels)
-- Same number per level: UN, PA, SA, PR, MA (2 / 5 / 10 per level for lite / standard / full).
+## 2. Hooks (per persona, evenly across its levels)
+- Every hook has a `persona` and an `awareness` level. Each persona uses 3 to 5 levels (UN, PA, SA, PR, MA), the ones
+  from its line in the research; the same number of hooks on each of its levels and in every persona.
+- A persona's hooks speak to that persona: its scene, pain and words. Two personas must not get the same hook with
+  another word swapped in; if a hook fits every persona, give it to the one it fits best.
 - Within a level mix hook types (question, call-out, statement, story, list, contrarian, result, visual) and angles
   from the research; no two hooks should say the same thing in other words. Most of each level's hooks are proven,
-  the experimental ones are spread across the levels.
+  the experimental ones are spread across the personas and levels.
 - Variety is the point of a round of many combinations. Don't drop a hook only because its topic is close to
   another; keep it when it brings its own scene, emotion, motive or opening. Spread the motives (losing customers or
   money, time, the customer's convenience, image, control, ease of setup, privacy, the team, after hours) and the
@@ -78,12 +86,17 @@ first.
   ("Running a 3-person office?" is fine).
 - For a later round: keep winners (`status = winner`), retire losers (`retired`), write new proven hooks as
   variations of the winners (`inspired_by = win:<round>/<id>`); keep the even split unless the user chooses to weight
-  the levels that won.
+  the personas or levels that won; drop a persona that lost on every level only with the user's OK.
 
-## 3. Meats (one per chosen format, different formats when there are several)
+## 3. Meats (one per chosen format, different formats when there are several; optionally per persona)
 For each: format code (DEMO, EDU, TEST, STORY, FACE0), angle, one-line idea, length 15–30 s, which product screens or
 footage it needs, `basis` and `inspired_by` (a meat pattern from the research: the structure of a long-running
 competitor's meat, or of our best ad). With one meat it is always proven. It must work after a hook from any level: open with the situation, not with a reply to a hook.
+A meat may be written for one persona (its `persona` column set): it then shows that persona's scene and is cut only
+with that persona's hooks, after any of its levels. General meats (persona empty) go with every hook. Give every
+persona the same number of persona meats, so the personas' ad sets stay comparable. When the presenter records the
+whole pool at once, write one meat per persona on top of the general ones: the later rounds can then pair each
+persona with its own meat without a new recording.
 Story without a true story from the user = a clearly illustrative scenario, never a "real customer".
 
 ## 4. CTAs
@@ -99,7 +112,7 @@ landing page.
 - Write `ads/matrix.csv` (columns in `<PLUGIN>/tools/matrix.py`), ids H01…, M1…, C1…, `status = draft`, `source` =
   `generate`, or `user` when the module will be the user's footage, `basis` and `inspired_by` for hooks and meats.
 - Run `python "<PLUGIN>/tools/matrix.py" check` and fix every problem.
-- Show the user the matrix as tables: hooks grouped by level (with a column proven / experiment and what each proven
+- Show the user the matrix as tables: hooks grouped by persona and level (with a column proven / experiment and what each proven
   one is based on), then meats, then CTAs. Ask them to strike, edit or add.
   Apply their changes, keep the counts even, and set `status = approved` for what they accept.
 - Next skill: `script`.

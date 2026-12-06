@@ -107,7 +107,8 @@ def assemble_one(ws, cfg, row, out_dir, captions, music_arg, preset):
     subprocess.run(cmd, check=True, cwd=tmp)   # relative names: the subtitles filter cannot take Windows drive paths
     for p in tmp.iterdir(): p.unlink()
     tmp.rmdir()
-    return {"ad_name": name, "round": row["round"], "awareness": row["awareness"], "hook": row["hook"], "meat": row["meat"],
+    return {"ad_name": name, "round": row["round"], "persona": row.get("persona", ""), "awareness": row["awareness"],
+            "hook": row["hook"], "meat": row["meat"],
             "meat_format": row["meat_format"], "cta": row["cta"], "format": fmt, "duration": round(t, 2),
             "cuts": " ".join(f"{c:.2f}" for c in cut[1:]), "file": mp4.name, "url": row["url"]}
 
