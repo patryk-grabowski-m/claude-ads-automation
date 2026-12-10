@@ -73,6 +73,14 @@ first.
   know it: "Know Acme Booking?"). A feature or a term (cancel anytime, one demo, everything in one calendar) is not a
   hook on its own: start from the viewer's worry or moment it answers ("Don't want a contract for years? …"). Test
   each hook alone, with nothing after it: would the viewer know what it is about and want the next sentence?
+- Call-outs (the grab names who the ad is for: "One-person office?", "Already using booking software?") are a proven
+  opening, and with broad targeting the ad itself tells Meta and the viewer who it is for. Name one group by its
+  situation and put the scene in the same sentence or the next ("One-person office? You're with a client and the
+  phone rings again."). No announcement before the content ("Watch this:", "Here's a situation:"), no "X or Y" (two
+  groups weaken both), no yes/no question about who the viewer is ("Are you a dentist?"). In each persona mix
+  call-outs with hooks that open on a scene, a number or a contrast (e.g. 2 of 6, on different levels), give them
+  `type = call-out` and don't start two hooks of a persona with the same words, so the test shows which opening works
+  for that audience.
 - Concrete and sensible, a picture the viewer sees at once: a moment from their day ("You're in court and a client
   calls for the third time", "7:52, the office still closed, and a client has already booked Thursday") and what
   the product does about it, said plainly. No vague objects ("Setup takes weeks?" setup of what? "this", "it",
